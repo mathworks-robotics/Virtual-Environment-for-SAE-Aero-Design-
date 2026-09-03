@@ -686,20 +686,3 @@ function displayEnvironmentSummary(env)
     % fprintf('  Score multiplier:  %.1f×\n', env.Multiplier);
    
 end
-
-function lbl = turbLabel(sigma)
-    if sigma == 0
-        lbl = 'OFF';
-    elseif sigma <= 1.5
-        lbl = 'Light    (MIL-HDBK-1797)';
-    elseif sigma <= 3.0
-        lbl = 'Moderate (MIL-HDBK-1797)';
-    else
-        lbl = 'Severe   (MIL-HDBK-1797)';
-    end
-end
-
-function out = ternary(cond, a, b)
-% Inline if-else for string building in display functions.
-    if cond, out = a; else, out = b; end
-end

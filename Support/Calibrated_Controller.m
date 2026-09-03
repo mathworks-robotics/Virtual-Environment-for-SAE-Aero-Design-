@@ -87,8 +87,8 @@ classdef Calibrated_Controller
                 if ismember(cfg.joystickID, joyParam.TypeOptions)
                     joyParam.Value = cfg.joystickID;
                 end
-                set_param([blockPath '/Pilot Joystick All'], ...
-                    'JoystickID', cfg.joystickID);
+                Calibrated_Controller.setJoystickID( ...
+                    blockPath, cfg.joystickID);
             catch
             end
         end
@@ -97,8 +97,7 @@ classdef Calibrated_Controller
         function pushJoystickFromMask(maskObj, blockPath)
             try
                 joyID = maskObj.getParameter('joystickID').Value;
-                set_param([blockPath '/Pilot Joystick All'], ...
-                    'JoystickID', joyID);
+                Calibrated_Controller.setJoystickID(blockPath, joyID);
             catch
             end
         end
@@ -108,8 +107,7 @@ classdef Calibrated_Controller
             joyID     = callbackContext.ParameterObject.Value;
             blockPath = getfullname(callbackContext.BlockHandle);
             try
-                set_param([blockPath '/Pilot Joystick All'], ...
-                    'JoystickID', joyID);
+                Calibrated_Controller.setJoystickID(blockPath, joyID);
             catch
             end
         end
@@ -331,6 +329,45 @@ classdef Calibrated_Controller
                     ~isempty(regexp(pathValue, '^[A-Za-z]:[\\/]', 'once')) || ...
                     startsWith(pathValue, '\\');
             end
+        end
+
+        function setJoystickID(blockPath, joystickID)
+            joystickBlocks = find_system(blockPath, ...
+                'SearchDepth', 1, ...
+                'LookUnderMasks', 'all', ...
+                'FollowLinks', 'on', ...
+                'IncludeCommented', 'on', ...
+                'MaskType', 'Simulation 3D Joystick');
+            if numel(joystickBlocks) ~= 1
+                error('CalibratedController:JoystickBlockNotFound', ...
+                    ['Expected one Simulation 3D Joystick block inside ' ...
+                     '"%s", but found %d.'], blockPath, numel(joystickBlocks));
+            end
+            joystickNumber = ...
+                Calibrated_Controller.joystickNumber(joystickID);
+            if ~isempty(joystickNumber)
+                set_param(joystickBlocks{1}, 'joyid', ...
+                    sprintf('%d', joystickNumber));
+            end
+        end
+
+        function joystickNumber = joystickNumber(joystickID)
+            joystickText = strtrim(char(string(joystickID)));
+            if strcmpi(joystickText, 'None')
+                joystickNumber = [];
+                return;
+            end
+
+            token = regexp(joystickText, ...
+                '^Joystick\s*(\d+)$', 'tokens', 'once');
+            if isempty(token)
+                joystickNumber = str2double(joystickText);
+            else
+                joystickNumber = str2double(token{1});
+            end
+            validateattributes(joystickNumber, {'numeric'}, ...
+                {'scalar', 'integer', '>=', 1, '<=', 12}, ...
+                '', 'joystickID');
         end
 
     end

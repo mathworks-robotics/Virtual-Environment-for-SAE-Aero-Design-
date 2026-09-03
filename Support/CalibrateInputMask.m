@@ -14,7 +14,7 @@ classdef CalibrateInputMask
 
             % ── Push JoystickID into Pilot_Joystick block ──────
             joyID = maskObj.getParameter('joystickID').Value;
-            set_param([blockPath '/Pilot Joystick All'], 'JoystickID', joyID);
+            CalibrateInputMask.setJoystickID(blockPath, joyID);
         end
 
         % Use the code browser on the left to add the callbacks.
@@ -24,7 +24,7 @@ classdef CalibrateInputMask
             joyID     = callbackContext.ParameterObject.Value;
             blockPath = getfullname(callbackContext.BlockHandle);
 
-            set_param([blockPath '/Pilot Joystick All'], 'JoystickID', joyID);
+            CalibrateInputMask.setJoystickID(blockPath, joyID);
         end
 
         function saveConfig(callbackContext)
@@ -88,7 +88,8 @@ classdef CalibrateInputMask
             cfg.rudderMin   = str2double(maskObj.getParameter('rudderMin').Value);
             cfg.rudderMax   = str2double(maskObj.getParameter('rudderMax').Value);
             
-            cfg.savedAt = datestr(now, 'yyyy-mm-dd HH:MM:SS');
+            cfg.savedAt = char(datetime( ...
+                'now', 'Format', 'yyyy-MM-dd HH:mm:ss'));
             
             % ── Step 3: Save to base workspace ────────────────────────
             assignin('base', configName, cfg);
@@ -116,6 +117,44 @@ classdef CalibrateInputMask
                 sprintf('"%s" saved to workspace and:\n%s', configName, fullPath), ...
                 'Save Successful');
             
+        end
+
+        function setJoystickID(blockPath, joystickID)
+            joystickBlocks = find_system(blockPath, ...
+                'SearchDepth', 1, ...
+                'LookUnderMasks', 'all', ...
+                'FollowLinks', 'on', ...
+                'IncludeCommented', 'on', ...
+                'MaskType', 'Simulation 3D Joystick');
+            if numel(joystickBlocks) ~= 1
+                error('CalibrateInputMask:JoystickBlockNotFound', ...
+                    ['Expected one Simulation 3D Joystick block inside ' ...
+                     '"%s", but found %d.'], blockPath, numel(joystickBlocks));
+            end
+            joystickNumber = CalibrateInputMask.joystickNumber(joystickID);
+            if ~isempty(joystickNumber)
+                set_param(joystickBlocks{1}, 'joyid', ...
+                    sprintf('%d', joystickNumber));
+            end
+        end
+
+        function joystickNumber = joystickNumber(joystickID)
+            joystickText = strtrim(char(string(joystickID)));
+            if strcmpi(joystickText, 'None')
+                joystickNumber = [];
+                return;
+            end
+
+            token = regexp(joystickText, ...
+                '^Joystick\s*(\d+)$', 'tokens', 'once');
+            if isempty(token)
+                joystickNumber = str2double(joystickText);
+            else
+                joystickNumber = str2double(token{1});
+            end
+            validateattributes(joystickNumber, {'numeric'}, ...
+                {'scalar', 'integer', '>=', 1, '<=', 12}, ...
+                '', 'joystickID');
         end
     end
 end

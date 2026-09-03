@@ -166,7 +166,6 @@ function [lapsCompleted, lapLog, landingDetected] = countLaps( ...
                           'returnTime_s', {}, 'landingTime_s', {}, ...
                           'maxAlt_m', {}, 'valid', {});
 
-    lapStart     = takeoffIdx;
     lapPeakAlt   = 0;
     outboundTime = NaN;
     returnTime   = NaN;
@@ -186,7 +185,6 @@ function [lapsCompleted, lapLog, landingDetected] = countLaps( ...
             case 0  % on ground — waiting for takeoff
                 if h > 5
                     state = 1;
-                    lapStart = i;
                 end
 
             case 1  % airborne — detect outbound leg completion
@@ -257,7 +255,7 @@ function [lapsCompleted, lapLog, landingDetected] = countLaps( ...
         entry.landingTime_s  = NaN;
         entry.maxAlt_m       = lapPeakAlt;
         entry.valid          = false;
-        lapLog(end+1) = entry; %#ok<AGROW>
+        lapLog(end+1) = entry;
     end
 end
 

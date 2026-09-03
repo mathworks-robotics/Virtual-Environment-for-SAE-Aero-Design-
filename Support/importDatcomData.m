@@ -597,7 +597,7 @@ function v = sliceStatic(dc, field, mi, ai, nAlpha)
     raw = safeGet(dc, field, []);
     if isempty(raw), v = zeros(1, nAlpha); return; end
     sz = size(raw);
-    if ndims(raw) >= 3 && sz(1) == nAlpha
+    if ~ismatrix(raw) && sz(1) == nAlpha
         v = reshape(raw(:, mi, ai), 1, nAlpha);
     elseif ismatrix(raw) && sz(1) == nAlpha
         v = reshape(raw(:, min(mi, sz(2))), 1, nAlpha);
@@ -656,22 +656,26 @@ end
 
 
 function deltas = pickDeltas(userDeltas, datcomDeltas)
-    if ~isempty(userDeltas),  deltas = userDeltas(:);
-    elseif ~isempty(datcomDeltas), deltas = datcomDeltas(:);
-    else, deltas = (-20:5:20)'; end
+    if ~isempty(userDeltas)
+        deltas = userDeltas(:);
+    elseif ~isempty(datcomDeltas)
+        deltas = datcomDeltas(:);
+    else
+        deltas = (-20:5:20)';
+    end
 end
 
 
 function idx = pickIndex(vec, userVal, name, label)
     vec = vec(:);
-    if length(vec) == 1
+    if isscalar(vec)
         idx = 1;
     elseif ~isempty(userVal)
         [~, idx] = min(abs(vec - userVal));
         fprintf('  %s: requested %.3f, using %.3f.\n', label, userVal, vec(idx));
     else
         idx = 1;
-        if length(vec) > 1
+        if numel(vec) > 1
             warning('importDatcomData:multiple%s', ...
                 'Multiple %s values: %s. Using first (%.3f). Specify ''%s'' to change.', ...
                 name, mat2str(vec'), vec(1), name);
