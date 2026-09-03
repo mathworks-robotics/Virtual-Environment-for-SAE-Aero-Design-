@@ -69,15 +69,24 @@ initial.v = 0;                      % [m/s]  Lateral velocity (body y-axis)
 initial.w = 0.001;                      % [m/s]  Vertical velocity (body z-axis, positive down)
 
 
-%% Initial Position — Van Nuys Airport (KVNY)
-% All teams start from the same runway threshold position.
-% Field elevation (243.8 m) is used for ISA atmosphere initialisation —
-% a 2.3% density difference vs sea level that meaningfully affects
-% stall speed and available thrust estimates.
+%% Initial Position
+% Position is selected by the Environment mask. Presets are read from the
+% environment data dictionary; custom definitions use the mask fields.
 
-initial.Latitude     = 0; %env.Location.Latitude_deg;  % [deg]  KVNY runway threshold latitude
-initial.Longitude    = 0; %env.Location.Longitude_deg; % [deg]  KVNY runway threshold longitude
-initial.Altitude_MSL = 0;                         % [m]
+environmentBlocks = find_system(bdroot, ...
+    'SearchDepth', 1, ...
+    'MatchFilter', @Simulink.match.allVariants, ...
+    'BlockType', 'SubSystem', ...
+    'MaskType', 'SAE Aero Environment');
+if numel(environmentBlocks) ~= 1
+    error('Initialization:EnvironmentBlock', ...
+        'Expected one top-level SAE Aero Environment subsystem.');
+end
+activeEnvironment = EnvironmentMask.resolveForBlock(environmentBlocks{1});
+
+initial.Latitude = activeEnvironment.Location.Latitude_deg;        % [deg]
+initial.Longitude = activeEnvironment.Location.Longitude_deg;      % [deg]
+initial.Altitude_MSL = activeEnvironment.Location.Elevation_MSL_m; % [m]
                                                     %       Used by ISA atmosphere and NED frame init
 initial.Altitude_AGL =  0;                   % [m]    Height above ground at start (on runway)
                                              %        Used by mission logic and landing detection

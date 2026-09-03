@@ -1,2 +1,2 @@
-open('Overview.mlx')              % Open MATLAB file
+open('Overview.mlx')              % Open project overview
 proj = currentProject;

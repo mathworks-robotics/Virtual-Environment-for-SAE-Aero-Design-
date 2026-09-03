@@ -151,7 +151,8 @@ classdef Calibrated_Controller
                 'pitchCh',   'pitchDB',   'uPitchMin',   'uPitchMax',   'dirPitch', ...
                 'yawCh',     'yawDB',     'uYawMin',     'uYawMax',     'dirYaw', ...
                 'throttleCh','throttleDB','uThrottleMin','uThrottleMax','dirThrottle', ...
-                'aileronMin','aileronMax','elevatorMin', 'elevatorMax'};
+                'aileronMin','aileronMax','elevatorMin', 'elevatorMax', ...
+                'rudderMin', 'rudderMax'};
 
             missingFields = {};
             for i = 1:length(requiredFields)
@@ -235,6 +236,8 @@ classdef Calibrated_Controller
             mws.set('aileronMax',    cfg.aileronMax);
             mws.set('elevatorMin',   cfg.elevatorMin);
             mws.set('elevatorMax',   cfg.elevatorMax);
+            mws.set('rudderMin',     cfg.rudderMin);
+            mws.set('rudderMax',     cfg.rudderMax);
         end
 
 
@@ -269,6 +272,8 @@ classdef Calibrated_Controller
             mws.set('aileronMax',    15);
             mws.set('elevatorMin',   -25);
             mws.set('elevatorMax',   25);
+            mws.set('rudderMin',     -20);
+            mws.set('rudderMax',     20);
         end
 
 

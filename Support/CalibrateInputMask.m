@@ -85,6 +85,8 @@ classdef CalibrateInputMask
             cfg.aileronMax  = str2double(maskObj.getParameter('aileronMax').Value);
             cfg.elevatorMin =  str2double(maskObj.getParameter('elevatorMin').Value);
             cfg.elevatorMax = str2double(maskObj.getParameter('elevatorMax').Value);
+            cfg.rudderMin   = str2double(maskObj.getParameter('rudderMin').Value);
+            cfg.rudderMax   = str2double(maskObj.getParameter('rudderMax').Value);
             
             cfg.savedAt = datestr(now, 'yyyy-mm-dd HH:MM:SS');
             

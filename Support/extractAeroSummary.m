@@ -51,14 +51,21 @@ function aeroData = extractAeroSummary(aeroData)
 %                .elevatorData  (from importAeroData)
 %                .rudderData
 %                .aileronData
-%              On return, three scalar fields are added:
+%              On return, summary and interpolation-limit fields are added:
 %                .CLmax          [-]
 %                .CD0            [-]
 %                .CLalpha_perDeg [1/deg]
+%                .validAlphaRange_deg [1x2 deg]
+%                .validBetaRange_deg  [1x2 deg]
 
     % ---- Extract elevator table components ------------------------------
     deflections = aeroData.elevatorData.ControlDeflections;  % [nDefl x 1]
     alphaVec    = aeroData.elevatorData.Alpha;                % [nAlpha x 1]
+    betaVec     = aeroData.rudderData.Beta;                   % [nBeta x 1]
+
+    % Saturation limits used by the aerodynamic protection blocks.
+    aeroData.validAlphaRange_deg = [min(alphaVec(:)), max(alphaVec(:))];
+    aeroData.validBetaRange_deg  = [min(betaVec(:)), max(betaVec(:))];
 
     % Both import paths (importAeroData and importDatcomData) produce clean
     % 2D arrays [nDefl x nAlpha] — no third beta dimension.

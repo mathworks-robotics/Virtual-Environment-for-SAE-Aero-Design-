@@ -12,7 +12,7 @@ This project enables student teams to define, import, and simulate their **radio
 - Aerodynamic characteristics  
 - Propulsion system data  
 
-The virtual environment allows teams to test aircraft performance and evaluate mission scores across **seven predefined virtual environment conditions** aligned with competition objectives.
+The virtual environment allows teams to test aircraft performance and evaluate mission scores across **eight predefined virtual environment conditions** or a user-defined custom environment.
 
 | Simulink model | Visualization |
 | :------------: | :-----------------: |
@@ -48,6 +48,13 @@ Follow the steps below to run the simulation environment.
 4. Navigate to the local project folder.
 5. Open the MATLAB Project: RC_Demo.prj
 
+The project includes `Core/environment/environmentData.sldd`. To rebuild
+the dictionary from the eight presets in `environmentLibrary.m`, run:
+
+```matlab
+createEnvironmentDataDictionary
+```
+
 ---
 
 ### Step 2: Configure Aerodynamic Data
@@ -81,10 +88,11 @@ Populate all required data fields as described in the selected live script.
 
 ---
 
-### Step 5: Select Environment and Visualization
+### Step 5: Setup your Simulation Environment
 
-- Load the calibration file in the ** Calibrated Pilot Input " subsytem. 
-- Choose the virtual environment in the **Environment** subsystem in which you want to test your aircraft.
+- Open the **Calibrated Pilot Input** subsytem and load the calibration file in the **Calibrated Pilot Input** subsystem.
+- Choose the virtual environment in the **Environment** subsystem. Either define your **Custom
+  environment** or select one of the eight predefined environments.
 - Select the desired visualization method in the **Visualization** subsystem.
 
 ---
