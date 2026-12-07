@@ -35,15 +35,9 @@ Unreal Engine visualization also requires the matching **Windows runtime bundle*
 
 ## Getting Started
 
-1. Open `Virtual_Environment.prj` in MATLAB before running any workflow.
-2. Use **1a. Data Setup: Excel template based import** or **1b. Data Setup: DATCOM import**. Enter your aircraft's data, save the file, and select **Run All**.
-3. Open **2. Validate Aircraft Design**, select your class, enter its payload/loading data, save, and select **Run All**.
-4. Open **3. Launch simulation model**. Configure and calibrate **Pilot Input**, select an **Environment**, and choose visualization and flight-parameter plots.
-5. Run the simulation, review the flight report, and explicitly save the recordings you want to retain.
-
-The main model is `Simulation/FlightSimualtion.slx`. Use your own aircraft-kit data; the files in `Example` illustrate data formats and calibration.
-
-Use **Flight Analysis Report (optional)** to review saved runs, generate plots, or export data for UAV Toolbox's Flight Log Analyzer.
+1. Start MATLAB R2026b.
+2. Open `Virtual_Environment.prj` from the repository folder.
+3. Follow [Overview.mlx](Overview.mlx) and use the project shortcuts in order.
 
 ## Prepare Your Submission
 
