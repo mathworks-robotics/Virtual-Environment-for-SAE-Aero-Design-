@@ -1,0 +1,70 @@
+CHALLENGE RULE AMENDMENT REGISTER - FOR THE NEXT RULE-BOOK UPDATE
+Approved by repository owner: 27 October 2026
+Implemented mission contract: 2027.3
+Rule book to update later:
+Rules_161027_MathWorks SAE Aero Design Simulation Challenge 2027.docx
+
+This amendment supersedes the full-240-second requirement for NEW recordings
+using contract 2027.3. The DOCX is intentionally not edited in this change.
+Keep this single document with the project until its changes are incorporated.
+
+1. MISSION DURATION
+240 seconds (4 minutes) is the maximum, not a required recording length.
+Keep the main model's configured Stop Time at 240 seconds. Teams may press
+Simulink Stop earlier, whether or not the aircraft has completed the mission.
+No automatic landing stop or live scoring is introduced.
+
+2. EARLY AND INCOMPLETE FLIGHTS
+A recorded early manual stop is eligible for evaluation and submission even
+when the mission is incomplete, the aircraft is still airborne or takeoff
+failed. Evaluate all available evidence and award only earned stage points.
+A failed takeoff may yield zero points; an unfinished later stage must not erase
+points already earned. Pressing Stop is not evidence of successful landing,
+mission completion or compliance. No early-finish bonus or duration penalty.
+
+3. SCORING
+Keep five stages worth up to 5 points each, 25 points per mission. Existing
+stage dependencies, distances, heading/altitude requirements and first-attempt
+rules remain unchanged. Uncompleted stages earn no points. Keep recording
+eligibility, mission result, design validation and package readiness distinct.
+
+4. LANDING
+For an early finish, landing requires the existing grounded/runway evidence
+and horizontal ground speed strictly below 0.05 m/s continuously for at least
+one second. Stopping the simulation before that dwell finishes earns no landing
+points. Keep the class touchdown-to-stop runway-distance requirements.
+The existing shorter-dwell exception applies ONLY at the normally reached
+240-second endpoint, not at an arbitrary earlier manual Stop.
+
+5. RECORDING AND SUBMISSION INTEGRITY
+Accept explicit native ReachedStopTime or StopCommand termination with no
+reported execution error. Unknown termination, errors, unusable telemetry,
+missing required context, a missing recording start or exceeding 240 seconds
+must not be silently certified. Such data may still be retained for diagnosis.
+Recordings must contain the original available data from the captured model
+start; do not trim, pad, relabel or rewrite them to satisfy eligibility.
+Existing environment, setup/model identity, file-integrity and explicit
+two-mission/PDF selection requirements remain. Incomplete mission status or
+partial/zero points alone must not block submission packaging.
+
+6. COMPATIBILITY
+Apply this policy only to version 2027.3 captures. Historical recordings retain
+their saved rules, immutable Run IDs, source hashes and archived analysis.
+Versions 2027.1 and 2027.2 retain their full-duration eligibility requirement.
+
+7. DOCX EDIT CHECKLIST FOR LATER
+- Mission introduction: replace mandatory 240 s with a maximum of 240 s.
+- Submission checklist: permit shorter recordings and incomplete missions.
+- Landing paragraph: retain full early-stop dwell and the 240 s-only exception.
+- Scoring: explicitly retain earned partial points for early/incomplete flights.
+- Explain that recording eligibility/package readiness do not mean mission pass.
+- Preserve class limits, formatting, mission diagrams and unrelated provisions.
+
+8. REPORTING CLARIFICATION (5 NOVEMBER 2026; NOT A SCORING CHANGE)
+Successful takeoff still requires altitude at or above 0.5 m AGL for 0.5 s.
+The scored distance ends at the first crossing of that qualifying interval,
+not at the end of the confirmation dwell. Call it "Takeoff distance to 0.5 m
+AGL" in reports. A separate first upward crossing of altitude > 0 m AGL is
+informational only: it can include ground motion or hops and is not wheel-
+contact evidence. Neither this event nor its displayed distance affects score.
+Do not introduce a lower scoring threshold or silently recalculate old runs.

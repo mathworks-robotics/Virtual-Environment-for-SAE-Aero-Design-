@@ -1,0 +1,54 @@
+work/
+/work_MW/
+/Work/
+/Work_MW/
+# Local archive and publication-audit outputs are not public source.
+/Parking lot/
+/Parked files/
+/Publication/
+/Demo Video/
+/AeroSandbox_Pipeline/
+# Prebuilt HUD binaries ship in the separate runtime ZIP, not Git history.
+/Support/Visualization/runtime/
+# Registered runtime payload ships separately; project metadata stays in Git.
+/Support/Visualization/UEVisualization/
+/ParkedWork/
+slprj/
+*.slxc
+*.mex*
+*.mlapp.backup
+codegen/
+*.autosave
+*.original
+*.bak
+
+# MathWorks-private evaluator source and generated evaluator artifacts.
+/Evaluator/
+
+# Deferred aircraft integration and local diagnostic screenshot.
+/CAD/
+/Live Scripts Error.png
+
+# Generated simulation results are local evidence, not source content.
+/Results/
+/Results_1/
+
+# Explicitly selected team recordings/packages are local, not public source.
+/Submission/
+
+# Saved team aircraft snapshots and private setup attachments.
+/Configurations/
+/Calibration/
+/Simulation/Joystick*_simulation_3d_joystick.mat
+
+# ZIPs stay out of Git history. Approved core/runtime ZIPs are separate release
+# assets; team submission packages remain local and must never be published.
+*.[zZ][iI][pP]
+
+# Local agent notes, diagnostics, draft reports, and native recovery copies.
+/AGENTS.md
+/X/AGENTS.md
+/Error_FLA.png
+/Flight analysis report.mat
+/Report format.txt
+*.slx.r20*

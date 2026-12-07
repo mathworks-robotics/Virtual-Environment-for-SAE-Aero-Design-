@@ -1,0 +1,168 @@
+{
+    "SchemaVersion":  1,
+    "DistributionLayoutVersion": 3,
+    "RuntimeVersion":  "2026b-20261103-hud-spacing-v4",
+    "BuildConfiguration":  "Development",
+    "UnrealVersion":  "5.4.4",
+    "MatlabRelease":  "R2026b",
+    "Executable":  "Support/Visualization/UEVisualization/AutoVrtlEnv.exe",
+    "ScenePath":  "/Game/Maps/HudChallengeBaked_20261024_v4",
+    "Files":  [
+                  {
+                      "Path":  "Support/Visualization/UEVisualization/AutoVrtlEnv.exe",
+                      "Bytes":  153600,
+                      "SHA256":  "40c6114f5e08a51baab32e8747aa0c9ebbb78cd0dbae59910230b45b8ead4841"
+                  },
+                  {
+                      "Path":  "Support/Visualization/UEVisualization/AutoVrtlEnv/Binaries/Win64/AutoVrtlEnv.exe",
+                      "Bytes":  282569728,
+                      "SHA256":  "9521d1eacac81c6aa047cc3564983b26987a2cd27fd203e26c4a7d05ae73358b"
+                  },
+                  {
+                      "Path":  "Support/Visualization/UEVisualization/AutoVrtlEnv/Binaries/Win64/D3D12/D3D12Core.dll",
+                      "Bytes":  5929640,
+                      "SHA256":  "0f2e894ff08b826fab73b04404e5fede8bb984f5a991a07de38761b4c564077e"
+                  },
+                  {
+                      "Path":  "Support/Visualization/UEVisualization/AutoVrtlEnv/Binaries/Win64/D3D12/d3d12SDKLayers.dll",
+                      "Bytes":  9546512,
+                      "SHA256":  "5fe6c08f6cfc048c901fda9009172bb0cc8cc5f2c16359acd850eecf76abfcf9"
+                  },
+                  {
+                      "Path":  "Support/Visualization/UEVisualization/AutoVrtlEnv/Binaries/Win64/tbb.dll",
+                      "Bytes":  234728,
+                      "SHA256":  "464901ef0368f4dc6818fbfc0c6cd76204d3ab86123a36f262de1737eef2eb67"
+                  },
+                  {
+                      "Path":  "Support/Visualization/UEVisualization/AutoVrtlEnv/Binaries/Win64/tbbmalloc.dll",
+                      "Bytes":  76528,
+                      "SHA256":  "904a0c131e0dcbdf3a8c580a26db1573a26396ac0bfc7e98ed1731bd073fbd92"
+                  },
+                  {
+                      "Path":  "Support/Visualization/UEVisualization/AutoVrtlEnv/Content/Paks/AutoVrtlEnv-Windows.pak",
+                      "Bytes":  234356359,
+                      "SHA256":  "b5688916670d2caea318285a7c7362051c5d2ff93e1106422dbc4e6ddeebe4e9"
+                  },
+                  {
+                      "Path":  "Support/Visualization/UEVisualization/Engine/Binaries/ThirdParty/DbgHelp/dbghelp.dll",
+                      "Bytes":  2243216,
+                      "SHA256":  "78a086d157abd575a72d428bc7aae8b23d2284701a3da7199606fea9c0d8debb"
+                  },
+                  {
+                      "Path":  "Support/Visualization/UEVisualization/Engine/Binaries/ThirdParty/MsQuic/v220/win64/msquic.dll",
+                      "Bytes":  2557608,
+                      "SHA256":  "20c136916190c97dc37d685a19aedd050238ec3951ce92832bed3f84402bc9ec"
+                  },
+                  {
+                      "Path":  "Support/Visualization/UEVisualization/Engine/Binaries/ThirdParty/NVIDIA/NVaftermath/Win64/GFSDK_Aftermath_Lib.x64.dll",
+                      "Bytes":  1886448,
+                      "SHA256":  "e35c4143162a07d9dd87e9071204f2563fda56fb9b11a3dce85c74da69ec2868"
+                  },
+                  {
+                      "Path":  "Support/Visualization/UEVisualization/Engine/Binaries/ThirdParty/Ogg/Win64/VS2015/libogg_64.dll",
+                      "Bytes":  70384,
+                      "SHA256":  "191a320b1324bdd6d5cd25473b0072c30779787e0c7282b96e9d34a9f2bc06d2"
+                  },
+                  {
+                      "Path":  "Support/Visualization/UEVisualization/Engine/Binaries/ThirdParty/Vorbis/Win64/VS2015/libvorbis_64.dll",
+                      "Bytes":  1735408,
+                      "SHA256":  "14f781842a8905a39700f871e521078c3e2ea359744fe5570ee32f9e9b697aae"
+                  },
+                  {
+                      "Path":  "Support/Visualization/UEVisualization/Engine/Binaries/ThirdParty/Vorbis/Win64/VS2015/libvorbisfile_64.dll",
+                      "Bytes":  59120,
+                      "SHA256":  "8abf3038383e14deaca11c7637935c69652c7d29ecd356a9a8be4e36c514309f"
+                  },
+                  {
+                      "Path":  "Support/Visualization/UEVisualization/Engine/Binaries/ThirdParty/Vulkan/Win64/VkLayer_api_dump.dll",
+                      "Bytes":  4735728,
+                      "SHA256":  "2d58f3d012cca36a44627ec576cfe47c6eb9f0a5fb14f24b9cb721cb3abe2428"
+                  },
+                  {
+                      "Path":  "Support/Visualization/UEVisualization/Engine/Binaries/ThirdParty/Vulkan/Win64/VkLayer_api_dump.json",
+                      "Bytes":  12126,
+                      "SHA256":  "d25986e18e90bd4aae2c449ff7b111113211cd4107004f69f6fc6ad96d4c1fb6"
+                  },
+                  {
+                      "Path":  "Support/Visualization/UEVisualization/Engine/Binaries/ThirdParty/Vulkan/Win64/VkLayer_gfxreconstruct.dll",
+                      "Bytes":  3419488,
+                      "SHA256":  "565e34e1e02897c736c3c38da2aaebf36610609479e6972b363f42189e0f8ce6"
+                  },
+                  {
+                      "Path":  "Support/Visualization/UEVisualization/Engine/Binaries/ThirdParty/Vulkan/Win64/VkLayer_gfxreconstruct.json",
+                      "Bytes":  27194,
+                      "SHA256":  "8a8f48dcfd2f38636b56684afbed7ae2d295331d98e4cfd0b4218053e378343b"
+                  },
+                  {
+                      "Path":  "Support/Visualization/UEVisualization/Engine/Binaries/ThirdParty/Vulkan/Win64/VkLayer_khronos_profiles.dll",
+                      "Bytes":  1628512,
+                      "SHA256":  "604c5428693b58e216d221161f17c642bc6977a628a22a5a8d69a0bc8e427e1d"
+                  },
+                  {
+                      "Path":  "Support/Visualization/UEVisualization/Engine/Binaries/ThirdParty/Vulkan/Win64/VkLayer_khronos_profiles.json",
+                      "Bytes":  75042,
+                      "SHA256":  "4b7c5ada6cf5028e73063425f2b9d6459108e6a0e6318d126a32f0b219f2feaa"
+                  },
+                  {
+                      "Path":  "Support/Visualization/UEVisualization/Engine/Binaries/ThirdParty/Vulkan/Win64/VkLayer_khronos_synchronization2.dll",
+                      "Bytes":  227680,
+                      "SHA256":  "f08c2fcb7e0876c85a3c5d219d7484e57c2aa156e63f104a5830e6d1da297e4c"
+                  },
+                  {
+                      "Path":  "Support/Visualization/UEVisualization/Engine/Binaries/ThirdParty/Vulkan/Win64/VkLayer_khronos_synchronization2.json",
+                      "Bytes":  1772,
+                      "SHA256":  "8681dab088b13ddbfa80794f3e00a8e93e088a90a28e318db125286ca38acf4e"
+                  },
+                  {
+                      "Path":  "Support/Visualization/UEVisualization/Engine/Binaries/ThirdParty/Vulkan/Win64/VkLayer_khronos_validation.dll",
+                      "Bytes":  20454760,
+                      "SHA256":  "9ee10ded9601cde3e6e6f692b276151bd2d315babf77dd48817f52c7b9be3c43"
+                  },
+                  {
+                      "Path":  "Support/Visualization/UEVisualization/Engine/Binaries/ThirdParty/Vulkan/Win64/VkLayer_khronos_validation.json",
+                      "Bytes":  72373,
+                      "SHA256":  "56812be31dad42752ba2a0e264284591afa0f65f30bcef6abef5366da18971a1"
+                  },
+                  {
+                      "Path":  "Support/Visualization/UEVisualization/Engine/Binaries/ThirdParty/Windows/WinPixEventRuntime/x64/WinPixEventRuntime.dll",
+                      "Bytes":  78256,
+                      "SHA256":  "267c2ff067596784bf4b5a3ccd9d6d2fa33ff48d52736e7a795284315fa46b63"
+                  },
+                  {
+                      "Path":  "Support/Visualization/UEVisualization/Engine/Binaries/ThirdParty/Windows/XAudio2_9/x64/xaudio2_9redist.dll",
+                      "Bytes":  868672,
+                      "SHA256":  "54172a87cabc8193a071d7f382a943ff0408cafd37730e8795c8a75569a2065f"
+                  },
+                  {
+                      "Path":  "Support/Visualization/UEVisualization/Engine/Binaries/Win64/EOSSDK-Win64-Shipping.dll",
+                      "Bytes":  18128584,
+                      "SHA256":  "c03ebca5afe86ecc3ad57ad5e66663c963ed6e2637c898c69d4e3434f3d9f6f9"
+                  },
+                  {
+                      "Path":  "Support/Visualization/UEVisualization/Engine/Content/Renderer/TessellationTable.bin",
+                      "Bytes":  259568,
+                      "SHA256":  "edc4f3b628a139c5e185bbaeca661c95c1f427368d3b92892c5cff36c56dd941"
+                  },
+                  {
+                      "Path":  "Support/Visualization/UEVisualization/Engine/Content/Slate/Cursor/invisible.cur",
+                      "Bytes":  326,
+                      "SHA256":  "fef3980fa567e9c45d5d8dcaa432a2c1a3f3bb17fe67d7ab198164f56c142aa1"
+                  },
+                  {
+                      "Path":  "Support/Visualization/UEVisualization/Engine/Extras/Redist/en-us/UEPrereqSetup_x64.exe",
+                      "Bytes":  50542368,
+                      "SHA256":  "794b69ff214714ad55ce778b6278493c1304512b4d0a2710883b0ffa1f88003d"
+                  }
+              ],
+    "StaticAirfield": {
+        "Included": true,
+        "LayoutContractVersion": 2,
+        "SourceInputs": [
+            {
+                "Path": "Support/Visualization/Scene/challenge2027Layout.m",
+                "SHA256": "019f64da396e769c023808df20e3517459f46bcd17d705ac3419f953a2aea5bb"
+            }
+        ]
+    },
+    "EnvironmentTelemetryVersion":  4
+}
