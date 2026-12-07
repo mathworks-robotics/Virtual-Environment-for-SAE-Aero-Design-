@@ -87,8 +87,8 @@ licensed products or MATLAB Support for OpenJDK. Interactive startup warms up
 the installed/selected Java runtime once per session, without changing Java
 settings. Its inventory and guarded installer live in
 `+WorkflowSupportInternal/ProjectDependencies.m`. No aircraft/workspace state is
-created, and batch startup is check-only. See `Docs/UserGuide.md#dependencies` for setup,
-global-install scope, explicit retry and release-sensitive UI fallback.
+created, and batch startup is check-only. See the [software requirements](../README.md#requirements).
+Run `checkProjectDependencies(Mode="install")` to retry setup explicitly.
 
 ## Local runtime services
 

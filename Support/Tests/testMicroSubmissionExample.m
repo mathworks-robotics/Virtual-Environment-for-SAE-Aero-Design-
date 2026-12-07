@@ -118,8 +118,8 @@ end
 function testPublicPreviewExcludesGeneratedData(testCase)
 plan=planProjectPackage("public");
 verifyTrue(testCase,all(ismember(["Support/Tests/+FlightWorkflowTestSupport/microSubmissionInputs.m"; ...
-    "Support/Tests/Fixtures/setupSubmissionMicroExample.m";"Docs/UserGuide.md"],plan.Files.Path)));
-verifyFalse(testCase,any(startsWith(plan.Files.Path,["Submission/","Configurations/","work/"])));
+    "Support/Tests/Fixtures/setupSubmissionMicroExample.m";"README.md"],plan.Files.Path)));
+verifyFalse(testCase,any(startsWith(plan.Files.Path,["Submission/","Configurations/","work/","Docs/"])));
 end
 
 function value=sessionState

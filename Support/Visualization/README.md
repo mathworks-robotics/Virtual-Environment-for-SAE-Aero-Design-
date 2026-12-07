@@ -60,8 +60,8 @@ rotation input ports run, avoiding stale/missing propeller actor references.
 The shared Scene Configuration attaches its camera to the selected actor by
 name. Its cached actor list is updated through the stock block callback.
 No initialization-only custom viewpoint is substituted for the moving camera.
-The Windows release now includes the packaged flight HUD viewer; see
-[Flight HUD](../../Docs/UserGuide.md#flight-hud) for startup, data contracts and dependencies.
+The Windows release now includes the packaged flight HUD viewer; see the
+[runtime requirements](../../README.md#requirements) for the required bundle layout.
 No Unreal Editor or compiler is required to use the prebuilt scene. Interactive
 camera-key behavior requires a desktop viewer check; R2025b compatibility of
 this new branch has not been established.
@@ -74,5 +74,6 @@ with modeled wind magnitude; airspeed physics/logging remain unchanged. Active
 environment name and simulation status are shown in the flight panel, alongside
 the existing start/DLZ distances. The map shows a downwind arrow from the total
 Environment body wind, transformed with the existing aircraft DCM. Bearing and
-the map's telemetry footer have been removed. See `Docs/UserGuide.md#flight-hud`
-for signal ownership, packet versions, and the matching runtime requirement.
+the map's telemetry footer have been removed. See
+[FlightHudEnvironmentPacketEncoder.m](FlightHudEnvironmentPacketEncoder.m) for environment packet encoding
+and [flightHudRuntimeManifest.json](flightHudRuntimeManifest.json) for the matching runtime version and layout.

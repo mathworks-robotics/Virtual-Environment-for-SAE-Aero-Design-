@@ -6,6 +6,8 @@ work/
 /Parking lot/
 /Parked files/
 /Publication/
+# Reference documents stay local and are not part of the MATLAB project.
+/Docs/
 /Demo Video/
 /AeroSandbox_Pipeline/
 # Prebuilt HUD binaries ship in the separate runtime ZIP, not Git history.

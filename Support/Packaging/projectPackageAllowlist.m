@@ -15,7 +15,6 @@ files = [
     "Support/Visualization/flightHudRuntimeInfo.m"
     "Support/Visualization/configureFlightHudRuntime.m"
     "Support/Visualization/flightHudRuntimeManifest.json"
-    "Docs/UserGuide.md"
     "Support/Visualization/aircraftVisualizationMask.m"
     "Support/Visualization/customAircraftVisualParts.m"
     "Support/Visualization/buildIndraVisualActor.m"

@@ -60,7 +60,7 @@ files = projectPackageAllowlist;
 verifyEqual(testCase,numel(unique(files)),numel(files));
 verifyFalse(testCase,any(ismember(files,["AGENTS.md","Layout.jpg"])));
 verifyFalse(testCase,any(startsWith(files,"AeroSandbox_Pipeline/")));
-for prefix = ["Evaluator/","CAD/","work/","Work_MW/","ParkedWork/","Results/","Results_1/","Submission/","Configurations/",".git/"]
+for prefix = ["Evaluator/","CAD/","Docs/","work/","Work_MW/","ParkedWork/","Results/","Results_1/","Submission/","Configurations/",".git/"]
     verifyFalse(testCase,any(startsWith(files,prefix,'IgnoreCase',true)));
 end
 for suffix = [".autosave",".bak",".original",".slxc",".mp4",".avi"]
