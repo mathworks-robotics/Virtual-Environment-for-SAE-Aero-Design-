@@ -39,16 +39,6 @@ Unreal Engine visualization also requires the matching **Windows runtime bundle*
 2. Open `Virtual_Environment.prj` from the repository folder.
 3. Follow [Overview.mlx](Overview.mlx) and use the project shortcuts in order.
 
-## Prepare Your Submission
-
-Open **4. Prepare your submission**, enter team details, select East or West and your class, then choose the validated setup, two recorded flights, and engineering report.
-
-- **Mission 01:** Sea Level Standard → `Submission/Flight Data/Mission01_SeaLevel.mat`
-- **Mission 02:** Lakeland for East or Van Nuys for West → `Submission/Flight Data/Mission02_Competition.mat`
-- **Engineering report:** one PDF in `Submission/Engineering Report/`, named `Competition_Class_TeamNumber_TeamName.pdf`—for example, `East_Micro_101_TeamAlpha.pdf`.
-
-The app checks the selected assets and preserves their recorded identities. Review and export the final ZIP to `Submission/Packages/`; this is the artifact to submit.
-
 For complete setup, flight, analysis, and submission instructions, see the [User Guide](Docs/UserGuide.md).
 
 ## License and Support
