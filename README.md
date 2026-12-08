@@ -29,18 +29,15 @@ The six-degree-of-freedom model combines aircraft geometry, mass, aerodynamics, 
 - Class-specific design validation, post-flight scoring and reports, and Flight Log Analyzer integration.
 - Guided submission workflow with automated packaging, explicit mission-file selection, and file-integrity checks.
 
-## Requirements
+## Participating in MathWorks SAE Aero Design Simulation Challenge 2027
 
-- MATLAB R2026b and Simulink
-- Aerospace Blockset and Aerospace Toolbox
-- UAV Toolbox and Simulink 3D Animation
-- [Simulation 3D Joystick Calibrator](https://www.mathworks.com/matlabcentral/fileexchange/185031-simulation-3d-joystick-calibrator)
-- MATLAB Support for OpenJDK, or a usable MATLAB Java runtime
-- A compatible RC controller or joystick for manual flight
+The MathWorks SAE Aero Design Simulation Challenge 2027 is a virtual flight simulation challenge for teams participating in SAE Aero Design 2027.
 
-Project startup checks software dependencies and guides any required setup.
+This repository provides the MATLAB® and Simulink® template model that teams must use to participate in the challenge. To learn about the challenge rules, scoring criteria, and how to get started with the simulation model, watch the recorded launch webinar below.
 
-Unreal Engine visualization also requires the matching **Windows runtime bundle**, which is separate from the source-only download. Keep `AutoVrtlEnv.exe`, `AutoVrtlEnv/`, and `Engine/` together under `Support/Visualization/UEVisualization/`. No Unreal Editor or compiler is required. See [visualization details](Support/Visualization/README.md).
+[<img src="Images/Challenge Webinar.jpg" alt="Watch the Launch Webinar for MathWorks SAE Aero Design Simulation Challenge" width="850"/>](https://www.mathworks.com/videos/mathworks-sae-aero-design-simulation-challenge-1794830644069.html)
+
+Click the preview to watch the recorded launch webinar.
 
 ## Getting Started
 
@@ -67,6 +64,17 @@ See how you can extend this template using [MATLAB & Simulink Agentic Workflows]
 [<img src="Images/AgenticAIDemo.jpg" alt="Watch the agentic AI demo: replace lookup-table propulsion with Simscape and verify aircraft flight" width="850"/>](Video/Agentic_Propulsion_Simscape_Demo.mp4)
 
 Click the preview to open the three-minute demo video.
+
+## Requirements
+
+- MATLAB R2026b and Simulink
+- Aerospace Blockset and Aerospace Toolbox
+- UAV Toolbox and Simulink 3D Animation
+- [Simulation 3D Joystick Calibrator](https://www.mathworks.com/matlabcentral/fileexchange/185031-simulation-3d-joystick-calibrator)
+- MATLAB Support for OpenJDK, or a usable MATLAB Java runtime
+- A compatible RC controller or joystick for manual flight
+
+Project startup checks software dependencies and guides any required setup.
 
 ## License and Support
 

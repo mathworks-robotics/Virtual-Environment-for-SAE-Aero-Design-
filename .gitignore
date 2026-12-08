@@ -8,6 +8,8 @@ work/
 /Publication/
 # Reference documents stay local and are not part of the MATLAB project.
 /Docs/
+# Supporting READMEs are local reference material; retain the root README.
+/Support/**/[Rr][Ee][Aa][Dd][Mm][Ee]*
 /Demo Video/
 /AeroSandbox_Pipeline/
 # Prebuilt HUD binaries ship in the separate runtime ZIP, not Git history.
