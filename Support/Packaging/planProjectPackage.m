@@ -31,6 +31,8 @@ if kind=="runtime" || options.IncludeRuntime
     else
         files=[files;runtimeFiles];
     end
+else
+    WorkflowSupportInternal.FlightHudInstaller.verifyLayout(root,runtimeManifest);
 end
 flights = string(options.FlightFiles);
 flights = flights(:);

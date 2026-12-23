@@ -41,6 +41,14 @@ Click the preview to watch the recorded launch webinar.
 
 ## Getting Started
 
+On Windows, opening the project downloads and verifies the matching Unreal
+runtime from the shared folder when it is missing. Retry a failed download with
+`checkFlightHudRuntime(Mode="install")`. For offline setup, extract
+`Virtual_Environment_Unreal_Windows_2026b-20261211-render-presets-v1_Layout3.zip`
+into the project root. Keep `Support/Visualization/UEVisualization/AutoVrtlEnv.exe`,
+`AutoVrtlEnv`, and `Engine` together. The runtime is distributed separately from
+Git history. 3D Animation and Off remain available without it.
+
 1. Open `Virtual_Environment.prj` in MATLAB R2026b before running any workflow.
 2. Use **1a. Data Setup: Excel template based import** or **1b. Data Setup: DATCOM import**. Enter your aircraft's data, save the file, and select **Run All**.
 3. Open **2. Validate Aircraft Design**, select your class, enter its payload/loading data, save, and select **Run All**.
@@ -52,6 +60,31 @@ The main model is `Simulation/FlightSimualtion.slx`. Use your own aircraft-kit d
 Use **Flight Analysis Report (optional)** to review saved runs, generate plots, or export data for UAV Toolbox's Flight Log Analyzer.
 
 Follow [Overview.mlx](Overview.mlx) for the guided project workflow.
+
+### Visualization performance
+
+Open **Visualizations**, select **Unreal Engine**, and choose a **Render quality**
+before starting the next flight:
+
+| Preset | 3D render scale | Rendering target |
+| --- | --- | --- |
+| Lightweight | 75% | 30 FPS |
+| Balanced | 100% | 50 FPS |
+| High | 100% | 50 FPS |
+
+Resize or maximize the Unreal window to set its display resolution. You can
+independently select 3D render scale (50%, 75%, or 100%) and rendering rate
+(15, 20, 25, 30, or 50 FPS, or **Every update**). Choose **Preset** in those
+controls to follow the selected quality preset.
+Start with Lightweight on an integrated GPU. Lowering 3D render scale preserves
+full-resolution HUD text and the navigation map. These are rendering targets,
+not guaranteed frame rates; performance depends on the laptop. A larger window
+uses more GPU resources, so lower the 3D render scale if needed.
+
+Physics, controller and scene updates stay at 50 Hz. The matching rendering
+runtime skips drawing between frames without slowing those updates. Settings
+apply on the next run and are kept within the project. Flight-parameter plots
+can also be switched off without disabling recorded flight data.
 
 ## Build with Agentic AI
 
@@ -74,7 +107,18 @@ Click the preview to open the three-minute demo video.
 - MATLAB Support for OpenJDK, or a usable MATLAB Java runtime
 - A compatible RC controller or joystick for manual flight
 
-Project startup checks software dependencies and guides any required setup.
+Project startup installs Simulation 3D Joystick Calibrator **v1.1.1** and, on
+Windows, missing MATLAB Support for OpenJDK automatically. Accept the Windows
+permission prompt if shown. The calibrator stays pinned to v1.1.1 when newer
+versions appear. A different installed version is backed up before switching;
+editable packages or libraries in use require attention. Existing Java is reused. Missing
+licensed products or unsuccessful setup open MATLAB Add-Ons for completion.
+Retry with `checkProjectDependencies(Mode="install")`; batch startup checks only.
+
+The Command Window shows each dependency's version and whether it is ready,
+newly installed, or needs action. If setup fails, follow the displayed action
+and retry command. For full diagnostics without retrying installation, use
+`checkProjectDependencies(Mode="details")` or `checkFlightHudRuntime(Mode="details")`.
 
 ## License and Support
 

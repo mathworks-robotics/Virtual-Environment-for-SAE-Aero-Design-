@@ -7,6 +7,13 @@ state='off';
 if isUnreal, state='on'; end
 selection.Visible=state;
 selection.Enabled='off'; % One supported appearance; retain parameter compatibility.
+for name = {'UnrealRenderQuality','UnrealRenderScale','UnrealFrameRate'}
+    parameter = mask.getParameter(name{1});
+    if ~isempty(parameter)
+        parameter.Visible = state;
+        parameter.Enabled = state;
+    end
+end
 map=mask.getParameter('AirfieldMapEnabled');
 if ~isempty(map), map.Visible='off'; map.Enabled='off'; end
 if ~strcmp(get_param(bdroot(block),'SimulationStatus'),'stopped')

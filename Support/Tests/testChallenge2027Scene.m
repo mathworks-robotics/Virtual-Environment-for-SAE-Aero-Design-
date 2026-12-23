@@ -1,6 +1,9 @@
 classdef testChallenge2027Scene < matlab.unittest.TestCase
     % Student EXE-only scene contract; no renderer or flight is required.
     % MAT-rendering checks are retained with the parked fallback assets.
+    properties (TestParameter)
+        lineEnding=struct('LF',char(10),'CRLF',char([13 10]))
+    end
     methods (Test)
         function sharedMetricLayout(testCase)
             layout=challenge2027Layout;
@@ -33,9 +36,30 @@ classdef testChallenge2027Scene < matlab.unittest.TestCase
             testCase.verifyEqual(manifest.StaticAirfield.LayoutContractVersion,2);
             testCase.verifyEqual(string({manifest.StaticAirfield.SourceInputs.Path}), ...
                 "Support/Visualization/Scene/challenge2027Layout.m");
-            testCase.verifyEqual(submissionFileHash(fullfile(currentProject().RootFolder, ...
-                'Support','Visualization','Scene','challenge2027Layout.m')), ...
-                string(manifest.StaticAirfield.SourceInputs.SHA256));
+            testCase.verifyWarningFree(@()WorkflowSupportInternal.FlightHudInstaller.verifyLayout( ...
+                currentProject().RootFolder,manifest));
+        end
+        function sourceOnlyCheckoutAcceptsReleasedLayout(testCase,lineEnding)
+            [root,file,lfText]=sourceOnlyCheckout(testCase);
+            bytes=unicode2native(strrep(lfText,newline,lineEnding),'UTF-8');
+            writeBytes(file,bytes);
+            testCase.verifyError(@()flightHudRuntimeInfo(Root=root),'FlightHUD:MissingRuntime');
+            fid=fopen(file,'rb');
+            closer=onCleanup(@()fclose(fid));
+            testCase.verifyEqual(fread(fid,Inf,'*uint8'),bytes(:));
+        end
+        function layoutEditBlocksDownload(testCase)
+            [root,file,lfText]=sourceOnlyCheckout(testCase);
+            windowsText=strrep(lfText,newline,sprintf('\r\n'));
+            writeBytes(file,unicode2native([windowsText ' '],'UTF-8'));
+            testCase.verifyError(@()flightHudRuntimeInfo(Root=root),'FlightHUD:SceneChanged');
+        end
+        function mixedLineEndingsBlockDownload(testCase)
+            [root,file,lfText]=sourceOnlyCheckout(testCase);
+            firstLF=find(lfText==newline,1);
+            mixedText=[lfText(1:firstLF-1) char(13) lfText(firstLF:end)];
+            writeBytes(file,unicode2native(mixedText,'UTF-8'));
+            testCase.verifyError(@()flightHudRuntimeInfo(Root=root),'FlightHUD:SceneChanged');
         end
         function fallbackAssetsAreNotStudentFiles(testCase)
             files=projectPackageAllowlist;
@@ -44,4 +68,24 @@ classdef testChallenge2027Scene < matlab.unittest.TestCase
             testCase.verifyFalse(any(contains(sceneFiles,["/Source/","previewChallenge2027"])));
         end
     end
+end
+
+function [root,file,lfText]=sourceOnlyCheckout(testCase)
+fixture=testCase.applyFixture(matlab.unittest.fixtures.TemporaryFolderFixture);
+root=string(fixture.Folder);
+projectRoot=currentProject().RootFolder;
+mkdir(fullfile(root,'resources','project'));
+mkdir(fullfile(root,'Support','Visualization','Scene'));
+copyfile(fullfile(projectRoot,'resources','virtualEnvironment.json'),fullfile(root,'resources'));
+copyfile(fullfile(projectRoot,'Virtual_Environment.prj'),root);
+copyfile(fullfile(projectRoot,'Support','prepareSubmission.m'),fullfile(root,'Support'));
+relative="Support/Visualization/Scene/challenge2027Layout.m";
+lfText=strrep(fileread(fullfile(projectRoot,relative)),sprintf('\r\n'),newline);
+file=fullfile(root,relative);
+end
+
+function writeBytes(file,bytes)
+fid=fopen(file,'wb');
+closer=onCleanup(@()fclose(fid));
+fwrite(fid,bytes,'uint8');
 end

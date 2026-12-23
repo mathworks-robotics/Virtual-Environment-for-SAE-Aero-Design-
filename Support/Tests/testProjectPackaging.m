@@ -60,7 +60,11 @@ files = projectPackageAllowlist;
 verifyEqual(testCase,numel(unique(files)),numel(files));
 verifyFalse(testCase,any(ismember(files,["AGENTS.md","Layout.jpg"])));
 verifyFalse(testCase,any(startsWith(files,"AeroSandbox_Pipeline/")));
-for prefix = ["Evaluator/","CAD/","Docs/","work/","Work_MW/","ParkedWork/","Results/","Results_1/","Submission/","Configurations/",".git/"]
+verifyEqual(testCase,files(startsWith(files,"Docs/")), ...
+    ["Docs/Rules_161027_MathWorks SAE Aero Design Simulation Challenge 2027.docx"; ...
+     "Docs/Simulation_Duration_Requirement.txt"]);
+verifyFalse(testCase,any(endsWith(files,"SAE_Aero_Design_2027_Requirements.md")));
+for prefix = ["Evaluator/","CAD/","work/","Work_MW/","ParkedWork/","Results/","Results_1/","Submission/","Configurations/",".git/"]
     verifyFalse(testCase,any(startsWith(files,prefix,'IgnoreCase',true)));
 end
 for suffix = [".autosave",".bak",".original",".slxc",".mp4",".avi"]
@@ -75,6 +79,7 @@ plan = buildProjectPackage('public');
 after = dir(fullfile(root,'Work','Packages','**','*'));
 verifyEqual(testCase,after,before);
 verifyEqual(testCase,plan.Status,"Preview");
+verifyTrue(testCase,ismember(".gitattributes",plan.Files.Path));
 verifyEmpty(testCase,plan.FlightFiles);
 verifyEqual(testCase,strlength(plan.Files.SHA256),repmat(64,height(plan.Files),1));
 verifyEqual(testCase,sum(endsWith(plan.Files.Path,'.prj')),1);

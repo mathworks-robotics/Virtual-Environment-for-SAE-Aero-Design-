@@ -9,6 +9,8 @@ arguments
 end
 identity=virtualEnvironmentProjectInfo(options.Root);
 [files,manifest]=flightHudRuntimeFiles;
+% A layout mismatch must surface before startup decides to download the viewer.
+WorkflowSupportInternal.FlightHudInstaller.verifyLayout(identity.RootFolder,manifest);
 for k=1:numel(files)
     file=fullfile(identity.RootFolder,files(k));
     if ~isfile(file)
@@ -31,42 +33,18 @@ for k=1:numel(files)
             'Packaged HUD file does not match the release manifest: %s. Re-extract the matching release.',files(k));
     end
 end
-staticAirfieldIncluded=isfield(manifest,'StaticAirfield') && ...
-    isequal(manifest.StaticAirfield.Included,true);
-assert(staticAirfieldIncluded && isfield(manifest.StaticAirfield,'LayoutContractVersion') && ...
-    isequal(manifest.StaticAirfield.LayoutContractVersion,2), ...
-    'FlightHUD:SceneContractVersion', ...
-    'Install the matching EXE-only core/runtime release; a baked airfield with layout contract 2 is required.');
-if staticAirfieldIncluded
-    % The baked world and MATLAB navigation must describe the same airfield.
-    % The exact shared geometry definition is checked on every launch. The EXE
-    % owns the baked meshes/textures; no authoring/fallback files are required.
-    expected="Support/Visualization/Scene/challenge2027Layout.m";
-    sources=manifest.StaticAirfield.SourceInputs;
-    sourcePaths=string({sources.Path}).';
-    assert(isequal(sort(sourcePaths),sort(expected)), ...
-        'FlightHUD:SceneManifest','Baked scene source manifest is incomplete or invalid.');
-    for k=1:numel(sources)
-        if ~isfile(fullfile(identity.RootFolder,sourcePaths(k)))
-            error('FlightHUD:SceneChanged', ...
-                'Baked airfield source is missing: %s. Restore the matching release assets.',sourcePaths(k));
-        end
-        entry=WorkflowSupportInternal.packageFileInfo(identity.RootFolder,sourcePaths(k));
-        if entry.SHA256~=string(sources(k).SHA256)
-            error('FlightHUD:SceneChanged', ...
-                ['Baked airfield does not match %s. Restore the matching release assets ' ...
-                'or obtain a reviewed matching executable after layout changes.'],sourcePaths(k));
-        end
-    end
-end
 info=struct('Version',string(manifest.RuntimeVersion), ...
     'Executable',fullfile(identity.RootFolder,string(manifest.Executable)), ...
     'ScenePath',string(manifest.ScenePath),'Files',files, ...
     'Bytes',sum([manifest.Files.Bytes]),'HashesVerified',options.VerifyHashes, ...
-    'StaticAirfieldIncluded',staticAirfieldIncluded, ...
+    'StaticAirfieldIncluded',manifest.StaticAirfield.Included, ...
     'DistributionLayoutVersion',manifest.DistributionLayoutVersion, ...
     'LayoutContractVersion',manifest.StaticAirfield.LayoutContractVersion);
 info.EnvironmentTelemetryVersion=0;
+info.RenderSchedulingVersion=0;
+if isfield(manifest,'RenderSchedulingVersion')
+    info.RenderSchedulingVersion=manifest.RenderSchedulingVersion;
+end
 if isfield(manifest,'EnvironmentTelemetryVersion')
     info.EnvironmentTelemetryVersion=manifest.EnvironmentTelemetryVersion;
 end

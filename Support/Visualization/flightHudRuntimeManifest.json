@@ -1,7 +1,8 @@
 {
     "SchemaVersion":  1,
     "DistributionLayoutVersion": 3,
-    "RuntimeVersion":  "2026b-20261103-hud-spacing-v4",
+    "RuntimeVersion":  "2026b-20261211-render-presets-v1",
+    "RenderSchedulingVersion": 1,
     "BuildConfiguration":  "Development",
     "UnrealVersion":  "5.4.4",
     "MatlabRelease":  "R2026b",
@@ -15,8 +16,8 @@
                   },
                   {
                       "Path":  "Support/Visualization/UEVisualization/AutoVrtlEnv/Binaries/Win64/AutoVrtlEnv.exe",
-                      "Bytes":  282569728,
-                      "SHA256":  "9521d1eacac81c6aa047cc3564983b26987a2cd27fd203e26c4a7d05ae73358b"
+                      "Bytes":  282577920,
+                      "SHA256":  "295ba849ab1afb33820448638b2e5dc06602412b5c0b8e39a4c9e601a39fce9b"
                   },
                   {
                       "Path":  "Support/Visualization/UEVisualization/AutoVrtlEnv/Binaries/Win64/D3D12/D3D12Core.dll",
