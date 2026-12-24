@@ -71,7 +71,7 @@ file = newDraft(testCase);
 model = SubmissionWorkflow.Models.SubmissionModel(file);
 vm = SubmissionWorkflow.ViewModels.SubmissionViewModel(model);
 testCase.addTeardown(@closeModels,vm,model);
-for field=["Name","University","Country","Number"]
+for field=["Name","University","Number"]
     vm.setTeam(field,testCase.TestData.Example.Team.(field));
 end
 vm.setCompetition("SAE Aero Design East","Regular");
@@ -148,7 +148,7 @@ verifyEqual(testCase,rebuilt.Aircraft.initial.Mass.Payload,1.25);
 verifyEqual(testCase,loadSubmissionInfo(testCase.TestData.Example.DraftFile).Team.Number,"0307");
 end
 
-function testMismatchedClassOrModelCannotExport(testCase)
+function testClassAndValidationChecksWithUnsavedModel(testCase)
 info = selectedInfo(testCase);
 info.Competition.Class = "Micro";
 verifyFalse(testCase,validateSubmissionInfo(info).Ready);
@@ -156,7 +156,7 @@ info = selectedInfo(testCase);
 cfg = loadAircraftConfiguration(info.Configuration.File);
 record = readSubmissionFlight(info.Flights.File);
 record.Configuration.Model.UnsavedChanges = true;
-verifyEqual(testCase,compareFlightConfiguration(cfg,record).Status,"Mismatch");
+verifyEqual(testCase,compareFlightConfiguration(cfg,record).Status,"Match");
 cfg.Validation.Fingerprint = "stale";
 verifyEqual(testCase,aircraftConfigurationStatus(cfg).Status,"Needs revalidation");
 end

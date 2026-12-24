@@ -148,6 +148,7 @@ files = [
     "Support/Submission/readSubmissionCandidate.m"
     "Support/Submission/submissionMissionEnvironment.m"
     "Support/Submission/submissionFlightSummary.m"
+    "Support/Submission/recordedModelSaveState.m"
     "Support/Submission/inspectSubmissionMission.m"
     "Support/Submission/importSubmissionMission.m"
     "Support/Submission/importSubmissionReport.m"

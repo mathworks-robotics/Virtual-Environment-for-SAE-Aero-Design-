@@ -22,6 +22,8 @@ else
     if ~isfield(info,'Assets'), error('Submission:InvalidMetadata','Submission asset receipts are missing.'); end
 end
 assertKnownFields(info.Team,{'Name','University','Country','Number'},"Team");
+% Country is no longer collected. Older drafts still open; the value is dropped.
+if isfield(info.Team,'Country'), info.Team=rmfield(info.Team,'Country'); end
 if info.SchemaVersion==2
     assertKnownFields(info.Competition,{'Name','Class','Year'},"Competition");
     % Event cannot be inferred from selected flight environments (which may differ).
@@ -41,7 +43,7 @@ for k=1:numel(assetFields)
     info.Assets.(field)=scalarText(info.Assets.(field),"Assets."+field);
 end
 info.SchemaVersion=4;
-groups = {"Team",["Name","University","Country","Number"]; ...
+groups = {"Team",["Name","University","Number"]; ...
     "Competition",["Name","Class","Event"]; "Configuration",["File","ID"]; ...
     "AircraftSetup",["Workflow","File","ModelFile","Subsystem"]};
 for k=1:size(groups,1)

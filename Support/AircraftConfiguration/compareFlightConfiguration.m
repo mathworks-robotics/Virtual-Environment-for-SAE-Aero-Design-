@@ -31,7 +31,12 @@ end
 if string(link.ConfigurationID)~=string(configuration.ConfigurationID) || string(link.Status)~="Current"
     match.Reasons(end+1,1)="This configuration was not current and selected when the flight began.";
 end
-if isfield(snapshot,'Model') && isfield(snapshot.Model,'UnsavedChanges') && snapshot.Model.UnsavedChanges
+% SAE 2027 retains the run-start save flag for offline review.
+competition=configuration.Competition;
+reviewSaveStateOffline=isfield(competition,'Year') && isequal(competition.Year,2027) && ...
+    isfield(competition,'Name') && strcmpi(competition.Name,"SAE AERO DESIGN");
+if ~reviewSaveStateOffline && isfield(snapshot,'Model') && ...
+        isfield(snapshot.Model,'UnsavedChanges') && snapshot.Model.UnsavedChanges
     match.Reasons(end+1,1)="The flight used unsaved model changes; its on-disk model cannot reproduce them.";
 end
 if isempty(match.Reasons), match.Status="Match"; end

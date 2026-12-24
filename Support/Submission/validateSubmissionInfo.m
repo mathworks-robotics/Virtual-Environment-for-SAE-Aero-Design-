@@ -9,7 +9,7 @@ info = WorkflowSupportInternal.normalizeSubmissionInfo(info);
 issues = strings(0,2);
 assets=validateSubmissionAssets(info,CheckFiles=options.CheckFiles);
 issues=[issues;string(assets.Issues{:,:})];
-for field = ["Name","University","Country","Number"]
+for field = ["Name","University","Number"]
     if strlength(info.Team.(field))==0
         issues(end+1,:) = ["Team."+field,"Enter the team's "+lower(field)+"."]; %#ok<AGROW>
     end
@@ -33,7 +33,8 @@ if ~any(startsWith(issues(:,1),"Team.") | startsWith(issues(:,1),"Competition"))
     end
 end
 configurationStatus = struct('Status',"Not selected",'DesignStatus',"NotEvaluated");
-flightSummary = struct('Path',{},'RunID',{},'FlightStatus',{},'DesignStatus',{},'DataOrigin',{});
+flightSummary = struct('Path',{},'RunID',{},'FlightStatus',{},'DesignStatus',{}, ...
+    'DataOrigin',{},'RecordedModelSaveState',{});
 if strlength(info.Configuration.File)==0 || strlength(info.Configuration.ID)==0
     issues(end+1,:) = ["AircraftSetup","Select the saved aircraft setup and complete class validation."];
 end
@@ -48,7 +49,6 @@ elseif numel(unique(lower(string({info.Flights.File}))))~=numel(info.Flights) ||
 end
 configuration = struct;
 if options.CheckFiles
-    root = WorkflowSupportInternal.packageProjectRoot;
     if strlength(info.Configuration.File)>0
         try
             configuration = loadAircraftConfiguration(info.Configuration.File);
@@ -88,16 +88,11 @@ if options.CheckFiles
                 match = compareFlightConfiguration(configuration,record);
                 if match.Status~="Match", issues(end+1,:) = [entry.File,strjoin(match.Reasons,' ')]; end %#ok<AGROW>
             end
-            model = WorkflowSupportInternal.packageFileInfo(root,"Simulation/FlightSimualtion.slx");
-            if ~isfield(record.Configuration,'Model') || ...
-                    ~isfield(record.Configuration.Model,'FileSHA256') || ...
-                    string(record.Configuration.Model.FileSHA256)~=model.SHA256
-                issues(end+1,:) = [entry.File,"Saved simulation model changed or its identity was not recorded."]; %#ok<AGROW>
-            end
             flightSummary(end+1) = struct('Path',entry.File,'RunID',entry.RunID, ...
                 'FlightStatus',string(record.Analysis.Status), ...
                 'DesignStatus',string(record.Configuration.DesignValidation.OverallStatus), ...
-                'DataOrigin',submissionFlightOrigin(record)); %#ok<AGROW>
+                'DataOrigin',submissionFlightOrigin(record), ...
+                'RecordedModelSaveState',recordedModelSaveState(record.Configuration)); %#ok<AGROW>
         catch exception
             issues(end+1,:) = [entry.File,string(exception.message)]; %#ok<AGROW>
         end

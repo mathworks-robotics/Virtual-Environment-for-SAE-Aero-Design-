@@ -79,7 +79,7 @@ vm=SubmissionWorkflow.ViewModels.SubmissionViewModel(model);
 closer=onCleanup(@()closeModels(vm,model));
 vm.setTeam("Name","VIT Falcons");
 vm.setTeam("University","Vellore institute of Technology");
-vm.setTeam("Country","India"); vm.setTeam("Number","307");
+vm.setTeam("Number","307");
 vm.setCompetition("SAE Aero Design East","Advanced"); vm.next;
 verifyEqual(testCase,vm.Step,2);
 vm.chooseSetup(cfg.SetupFile);

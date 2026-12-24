@@ -15,11 +15,6 @@ end
 configuration=loadAircraftConfiguration(info.Configuration.File);
 match=compareFlightConfiguration(configuration,record);
 if match.Status~="Match", error('Submission:FlightConfigurationMismatch','%s',strjoin(match.Reasons,' ')); end
-modelHash=submissionFileHash("Simulation/FlightSimualtion.slx");
-if ~isfield(record.Configuration,'Model') || ~isfield(record.Configuration.Model,'FileSHA256') || ...
-        string(record.Configuration.Model.FileSHA256)~=modelHash
-    error('Submission:ModelChanged','Saved simulation model differs from the model recorded in this flight.');
-end
 paths=submissionAssetPaths;
 otherFile=paths.MissionFiles(3-mission);
 other=info.Flights(string({info.Flights.File})==otherFile);

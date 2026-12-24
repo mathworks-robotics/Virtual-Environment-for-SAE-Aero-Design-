@@ -1,3 +1,5 @@
+% A temporary packaging copy needs no software, runtime or Overview setup.
+if isappdata(groot,'VirtualEnvironmentPackaging'), return; end
 % Git does not retain empty working folders. Recreate the project skeleton.
 ensureWorkspaceFolders;
 % Initialize existing Java, or install missing OpenJDK automatically on Windows.

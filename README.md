@@ -11,6 +11,12 @@ The six-degree-of-freedom model combines aircraft geometry, mass, aerodynamics, 
 
 <img src="Images/SimulinkModel.png" alt="SAE Aero Design Simulink model" width="850"/>
 
+
+
+**Acknowledgements**: MathWorks would like to thank Team Assailing Falcons,
+Vellore Institute of Technology, Vellore, India for providing the aircraft 
+data for this repository.
+
 ## Key Features
 
 - Aircraft-data setup using an Excel template or DIGITAL DATCOM.
@@ -55,6 +61,10 @@ Git history. 3D Animation and Off remain available without it.
 4. Open **3. Launch simulation model**. Configure and calibrate **Pilot Input**, select an **Environment**, and choose visualization options and flight-parameter plots.
 5. Run the simulation, review the flight report, and explicitly save the recordings you want to retain.
 
+For 2027 submissions, an unsaved model edit at flight start is recorded for offline review.
+The app checks each recording's mission environment and validated aircraft setup.
+You can change the environment preset and save the model between the two flights.
+
 The main model is `Simulation/FlightSimualtion.slx`. Use your own aircraft-kit data; the files in `Example` illustrate data formats and calibration.
 
 Use **Flight Analysis Report (optional)** to review saved runs, generate plots, or export data for UAV Toolbox's Flight Log Analyzer.
@@ -94,9 +104,9 @@ See how you can extend this template using [MATLAB & Simulink Agentic Workflows]
 - [**Simulink Agentic Toolkit (SATK):**](https://www.mathworks.com/products/simulink-agentic-toolkit.html?s_tid=agentic_hub_sl_toolkit) inspects, edits, and checks model structure using tools such as `model_read`, `model_edit`, and `model_check`.
 - **Model Context Protocol (MCP):** connects the AI agent to these tools in the MATLAB session, with the engineer defining scope and reviewing changes.
 
-[<img src="Images/AgenticAIDemo.jpg" alt="Watch the agentic AI demo: replace lookup-table propulsion with Simscape and verify aircraft flight" width="850"/>](Video/Agentic_Propulsion_Simscape_Demo.mp4)
+[<img src="Images/AgenticAIDemo.jpg" alt="Watch the agentic AI demo: replace lookup-table propulsion with Simscape and verify aircraft flight" width="850"/>](Images/AgenticAIDemo.gif)
 
-Click the preview to open the three-minute demo video.
+Click the thumbnail to watch the three-minute demo (no sound).
 
 ## Requirements
 

@@ -133,7 +133,7 @@ verifyEqual(testCase,rebuilt.Fingerprint,cfg.Fingerprint);
 model=SubmissionWorkflow.Models.SubmissionModel;
 vm=SubmissionWorkflow.ViewModels.SubmissionViewModel(model);
 closer=onCleanup(@()closeModels(vm,model));
-for field=["Name","University","Country","Number"]
+for field=["Name","University","Number"]
     vm.setTeam(field,info.Team.(field));
 end
 vm.setCompetition("SAE Aero Design East","Advanced");

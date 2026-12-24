@@ -82,7 +82,7 @@ if filteredMetadata
     relative=replace(extractAfter(selected,strlength(root)+1),'\','/');
     selected=selected(ismember(relative,projectPackageAllowlist));
     metadataArchive=fullfile(buildRoot,'filtered-project.mlproj');
-    export(project,metadataArchive,Files=selected,ArchiveReferences=false);
+    exportDefinitions(project,metadataArchive,selected);
     assertMetadataUnchanged(root,result.ProjectMetadata.SourceFiles);
 end
 close(project);
@@ -93,7 +93,7 @@ addpath(supportPath);
 supportCleaner=onCleanup(@()releaseTransactionPath(supportPath,root));
 if filteredMetadata
     stageCloser=onCleanup(@()closeStagingProject(staging));
-    extracted=matlab.project.extractProject(metadataArchive,staging);
+    extracted=extractStagingProject(metadataArchive,staging);
     for folder=result.WorkspaceFolders.'
         destination=fullfile(staging,folder);
         if ~isfolder(destination), mkdir(destination); end
@@ -170,6 +170,22 @@ current=WorkflowSupportInternal.packageFileInfo(root,expected.Path);
 if ~isequal(current,expected)
     error('ProjectPackage:SourceChanged','Source project definitions changed during export. No final archive published.');
 end
+end
+
+function exportDefinitions(project,file,selected)
+% MATLAB lists names used only by the shipped optional tests as missing. The
+% allowlist, manifest and archive checks decide the package contents instead.
+previous=warning('off','MATLAB:project:api:ExportWithMissingDependencies');
+restore=onCleanup(@()warning(previous));
+export(project,file,Files=selected,ArchiveReferences=false);
+end
+
+function project=extractStagingProject(file,folder)
+% Extraction opens the temporary copy. Skip its startup work, which would
+% otherwise try to download the Unreal runtime into that copy.
+setappdata(groot,'VirtualEnvironmentPackaging',true);
+restore=onCleanup(@()rmappdata(groot,'VirtualEnvironmentPackaging'));
+project=matlab.project.extractProject(file,folder);
 end
 
 function closeStagingProject(folder)

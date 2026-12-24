@@ -34,7 +34,7 @@ for flightRecord=[record1,record3]
     save(fullfile(root,file),'flightRecord','-v7.3');
 end
 info=newSubmissionInfo;
-info.Team=struct('Name',"Synthetic loading test",'University',"Test",'Country',"Test",'Number',"307");
+info.Team=struct('Name',"Synthetic loading test",'University',"Test",'Number',"307");
 info.Competition=struct('Name',"SAE AERO DESIGN",'Class',"Advanced",'Year',2027,'Event',"East");
 info.Configuration=struct('File',cfg3.SavedFile,'ID',cfg3.ConfigurationID);
 info.AircraftSetup=aircraftSetupReference(cfg3);

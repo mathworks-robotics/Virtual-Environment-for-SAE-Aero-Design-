@@ -10,7 +10,7 @@ testCase.addTeardown(@removeFixture,root);
 paths=submissionAssetPaths;
 mkdir(fullfile(root,paths.FlightFolder)); mkdir(fullfile(root,paths.ReportFolder));
 info=newSubmissionInfo;
-info.Team=struct('Name',"Team_Alpha",'University',"Test",'Country',"Test",'Number',"0101");
+info.Team=struct('Name',"Team_Alpha",'University',"Test",'Number',"0101");
 info.Competition.Event="East"; info.Competition.Class="Micro";
 for mission=1:2
     record=recordForMission(mission,"East");

@@ -94,7 +94,7 @@ before=submissionSnapshot(root);
 workspace=evalin('base','who');
 app=prepareSubmission;
 testCase.addTeardown(@closeCleanApp,app);
-for name=["TeamNameField","UniversityField","CountryField","TeamNumberField"]
+for name=["TeamNameField","UniversityField","TeamNumberField"]
     verifyEqual(testCase,string(app.(name).Value),"");
 end
 verifyEqual(testCase,string(app.CompetitionDropDown.Value),"Select Competition");
@@ -167,6 +167,9 @@ for schema=[1,2]
     verifyFalse(testCase,isfield(legacy.Competition,'Event'));
 end
 verifyEqual(testCase,submissionSnapshot(root),before);
+older=newSubmissionInfo; older.Team.Country="India"; % Saved before Country was removed.
+older=WorkflowSupportInternal.normalizeSubmissionInfo(older);
+verifyFalse(testCase,isfield(older.Team,'Country'));
 current=newSubmissionInfo;
 current.Competition=rmfield(current.Competition,'Event');
 verifyError(testCase,@()validateSubmissionInfo(current,CheckFiles=false),'Submission:InvalidMetadata');
@@ -203,10 +206,10 @@ function testWizardGatesAndSAESelection(testCase)
 model = SubmissionWorkflow.Models.SubmissionModel;
 vm = SubmissionWorkflow.ViewModels.SubmissionViewModel(model);
 cleanup = onCleanup(@()deleteModels(vm,model));
-for field=["Name","University","Country","Number"], vm.setTeam(field,""); end
+for field=["Name","University","Number"], vm.setTeam(field,""); end
 vm.next;
 verifyEqual(testCase,vm.Step,1);
-for field=["Name","University","Country","Number"], vm.setTeam(field,"Test"); end
+for field=["Name","University","Number"], vm.setTeam(field,"Test"); end
 vm.setCompetition("Select Competition","Micro");
 vm.next;
 verifyEqual(testCase,vm.Step,1);
@@ -303,6 +306,7 @@ file = "Submission/"+record.RunID+".json";
 saveSubmissionInfo(info,File=file,Confirm="save",RequireNew=true);
 plan = planProjectPackage("submission",SubmissionInfoFile=file);
 verifyTrue(testCase,plan.ExportReady);
+verifyEqual(testCase,readSubmissionFlight(info.Flights(1).File).Configuration.Model.FileSHA256,"earlier-model-save");
 verifyTrue(testCase,ismember(file,plan.Files.Path));
 verifyEqual(testCase,string({plan.FlightSummary.FlightStatus}),["Incomplete","Incomplete"]);
 verifyEqual(testCase,plan.SubmissionCompetition.Event,"East");
@@ -313,17 +317,40 @@ verifyError(testCase,@()planProjectPackage("submission",SubmissionInfoFile=file,
     FlightFiles="Submission/Other/Run_Other.mat"),'ProjectPackage:SelectionMismatch');
 end
 
+function testReviewPageButtonsAndResumedSession(testCase)
+[info,record,cleanup]=missionFixture(testCase); %#ok<ASGLU>
+draft="Submission/"+record.RunID+".json";
+saveSubmissionInfo(info,File=draft,Confirm="save",RequireNew=true);
+app=prepareSubmission(DraftFile=draft);
+testCase.addTeardown(@deleteIfValid,app);
+verifyEqual(testCase,app.SaveDraftButton.Parent,app.FooterGrid);
+for step=1:3, feval(app.NextButton.ButtonPushedFcn,app.NextButton,[]); end
+verifyTrue(testCase,startsWith(string(app.StepLabel.Text),"Step 4"));
+verifyEqual(testCase,app.SaveDraftButton.Parent,app.ReviewToolbar);
+verifyEqual(testCase,[app.SaveDraftButton.Layout.Column,app.PreviewButton.Layout.Column, ...
+    app.ExportButton.Layout.Column],1:3);
+feval(app.BackButton.ButtonPushedFcn,app.BackButton,[]);
+verifyEqual(testCase,app.SaveDraftButton.Parent,app.FooterGrid);
+% Exporting closes the project and its apps; the session continues in a new one.
+model=SubmissionWorkflow.Models.SubmissionModel(draft);
+session=SubmissionWorkflow.ViewModels.SubmissionViewModel(model);
+for step=1:3, session.next; end
+app.resume(session);
+verifyTrue(testCase,startsWith(string(app.StepLabel.Text),"Step 4"));
+verifyEqual(testCase,string(app.TeamNameField.Value),info.Team.Name);
+delete(app);
+verifyWarningFree(testCase,@()session.back()); % A closed view is ignored.
+delete(session); delete(model);
+end
+
 function testMetadataAndFlightMismatchBlockExport(testCase)
-[info,record,cleanup] = fixture; %#ok<ASGLU>
+[info,~,cleanup] = fixture; %#ok<ASGLU>
 other=info; other.Configuration.ID="Configuration_Wrong";
 verifyFalse(testCase,validateSubmissionInfo(other).Ready);
 other=info; other.Competition.Name="SAE AERO DESIGN"; other.Competition.Class="Micro";
 verifyFalse(testCase,validateSubmissionInfo(other).Ready);
 other=info; other.Flights(2)=other.Flights(1);
 verifyFalse(testCase,validateSubmissionInfo(other).Ready);
-record.Configuration.Model.FileSHA256="changed";
-writeRecord(info,record);
-verifyFalse(testCase,validateSubmissionInfo(info).Ready);
 end
 
 function testNamedArchiveRoundTripAndRepeatBuild(testCase)
@@ -351,7 +378,10 @@ manifest=jsondecode(WorkflowSupportInternal.LocalRuntime.archiveText(second.Arch
 verifyEqual(testCase,string(manifest.ArchiveName),second.ArchiveName);
 verifyEqual(testCase,string(manifest.SubmissionCompetition.Event),"East");
 verifyTrue(testCase,all(string({manifest.FlightSummary.DesignStatus})=="Incomplete"));
+verifyEqual(testCase,string({manifest.FlightSummary.RecordedModelSaveState}), ...
+    ["No unsaved changes","Unsaved changes"]);
 verifyEqual(testCase,submissionProjectRoot,root);
+verifyFalse(testCase,isappdata(groot,'VirtualEnvironmentPackaging')); % Normal startup is restored.
 end
 
 function removeTestPackage(root,archive)
@@ -363,14 +393,25 @@ assert(startsWith(name,"East_Advanced_007_Synthetictest_") && extension==".zip")
 if isfile(archive), delete(archive); end
 end
 
-function testUnsavedModelAndUnlinkedRecordBlockExport(testCase)
-[info,record,cleanup] = fixture; %#ok<ASGLU>
-record.Configuration.Model.UnsavedChanges=true;
-writeRecord(info,record);
-verifyFalse(testCase,validateSubmissionInfo(info).Ready);
+function test2027UnsavedModelAcceptedAndUnlinkedFlightRejected(testCase)
+[info,~,cleanup] = missionFixture(testCase); %#ok<ASGLU>
+result=validateSubmissionInfo(info);
+verifyTrue(testCase,result.Ready,strjoin(result.Issues.Message));
+verifyEqual(testCase,string({result.FlightSummary.RecordedModelSaveState}), ...
+    ["No unsaved changes","Unsaved changes"]);
+record=readSubmissionFlight(info.Flights(2).File);
+verifyTrue(testCase,record.Configuration.Model.UnsavedChanges);
+verifyTrue(testCase,any(contains(submissionFlightSummary(record),"had unsaved changes")));
+verifyError(testCase,@()inspectSubmissionMission(info,1,info.Flights(2).File),'Submission:MissionEnvironment');
+verifyEqual(testCase,recordedModelSaveState(rmfield(record.Configuration,'Model')),"Not recorded");
+cfg=loadAircraftConfiguration(info.Configuration.File);
 record.Configuration=rmfield(record.Configuration,'ConfigurationLink');
-writeRecord(info,record);
-verifyFalse(testCase,validateSubmissionInfo(info).Ready);
+verifyEqual(testCase,compareFlightConfiguration(cfg,record).Status,"Unlinked recording");
+source=string(tempname)+".mat";
+testCase.addTeardown(@removeExternalFixture,source);
+flightRecord=record; %#ok<NASGU>
+save(source,'flightRecord','-v7.3');
+verifyError(testCase,@()inspectSubmissionMission(info,2,source),'Submission:FlightConfigurationMismatch');
 end
 
 function testFlightSelectionAndRefreshPreserveDraft(testCase)
@@ -400,6 +441,10 @@ testCase.addTeardown(@removeFiles,root,paths.MissionFiles);
 for mission=1:2
     candidate=record;
     candidate.RunID=record.RunID+"_"+mission;
+    % The pilot switched to the competition preset before the second run.
+    candidate.Configuration.Model.UnsavedChanges=(mission==2);
+    % Saving that switch changes the model file; Mission 01 must stay accepted.
+    if mission==1, candidate.Configuration.Model.FileSHA256="earlier-model-save"; end
     candidate.Configuration.EnvironmentSelection=submissionMissionEnvironment(mission,"East");
     candidate.Configuration.SubmissionEnvironment="SeaLevelStandard";
     if mission==2, candidate.Configuration.SubmissionEnvironment="SAE_East"; end
@@ -541,7 +586,7 @@ record=struct('SchemaVersion',1,'RunID',runID,'SavedForSubmission',true, ...
     'FlightData',table([0;1],VariableNames={'Time_s'}), ...
     'Analysis',struct('Status',"Incomplete"),'Configuration',snapshot);
 info=newSubmissionInfo;
-info.Team=struct('Name',"Synthetic test",'University',"Test",'Country',"Test",'Number',"007");
+info.Team=struct('Name',"Synthetic test",'University',"Test",'Number',"007");
 info.Competition=struct('Name',"SAE AERO DESIGN",'Class',"Advanced",'Year',2027,'Event',"East");
 info.Configuration=struct('File',cfgFile,'ID',cfg.ConfigurationID);
 info.AircraftSetup=aircraftSetupReference(cfg);

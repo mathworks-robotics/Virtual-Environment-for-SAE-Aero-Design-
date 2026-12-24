@@ -18,6 +18,8 @@ while ~strcmp(visual,bdroot(visual))
 end
 assert(~strcmp(visual,bdroot(visual)), ...
     'FlightHUD:VisualizationContract','The scene must be below the Visualizations mask.');
+% The dialog only shows options; its scene and plot choices take effect here.
+aircraftVisualizationMask(visual,"simulation");
 % Off and 3D Animation have no dependency on the optional Windows runtime.
 if ~strcmp(get_param(visual,'visualization'),'Unreal Engine')
     return

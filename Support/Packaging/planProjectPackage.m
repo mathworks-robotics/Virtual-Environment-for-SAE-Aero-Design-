@@ -89,8 +89,11 @@ for index=1:numel(files), WorkflowSupportInternal.packageRelativeFile(root,files
 % Registered runtime files remain separate from the core/submission payload.
 % Only the exact runtime manifest is an exception, never a folder or label rule.
 registeredRuntime=false;
-for index=1:numel(project.Files)*(kind~="runtime")
-    member = string(project.Files(index).Path);
+% Read the list once: every project.Files access rebuilds the whole list.
+members=strings(0,1);
+if kind~="runtime", members=string({project.Files.Path}); end
+for index=1:numel(members)
+    member = members(index);
     if isfolder(member), continue; end
     relative = replace(extractAfter(member,strlength(root)+1),'\','/');
     if ismember(relative,runtimeFiles)
@@ -100,7 +103,8 @@ for index=1:numel(project.Files)*(kind~="runtime")
             'Project file is not on the reviewed package allowlist: %s',relative);
     end
 end
-flightSummary = struct('Path',{},'RunID',{},'FlightStatus',{},'DesignStatus',{},'DataOrigin',{});
+flightSummary = struct('Path',{},'RunID',{},'FlightStatus',{},'DesignStatus',{}, ...
+    'DataOrigin',{},'RecordedModelSaveState',{});
 for index=1:numel(flights)
     file = WorkflowSupportInternal.packageRelativeFile(root,flights(index));
     if ~ismember(file,submissionAssetPaths().MissionFiles) && ...
@@ -117,18 +121,12 @@ for index=1:numel(flights)
         flightSources=string(flightConfiguration.SourceFiles.Path);
         for sourceIndex=1:numel(flightSources), WorkflowSupportInternal.configurationSourceFile(root,flightSources(sourceIndex)); end
         attachments=[attachments;flightConfiguration.SavedFile;flightSources]; %#ok<AGROW>
-        if ~isfield(record.Configuration,'Model') || ~isfield(record.Configuration.Model,'FileSHA256')
-            error('ProjectPackage:MissingModelIdentity','Recording lacks saved model identity: %s',file);
-        end
-        currentModel=WorkflowSupportInternal.packageFileInfo(root,"Simulation/FlightSimualtion.slx");
-        if string(record.Configuration.Model.FileSHA256)~=currentModel.SHA256
-            error('ProjectPackage:ModelChanged','The saved simulation model changed after this flight: %s',file);
-        end
     end
     flightSummary(end+1) = struct('Path',file,'RunID',string(record.RunID), ...
         'FlightStatus',string(record.Analysis.Status), ...
         'DesignStatus',string(record.Configuration.DesignValidation.OverallStatus), ...
-        'DataOrigin',submissionFlightOrigin(record)); %#ok<AGROW>
+        'DataOrigin',submissionFlightOrigin(record), ...
+        'RecordedModelSaveState',recordedModelSaveState(record.Configuration)); %#ok<AGROW>
     flights(index) = file;
 end
 if numel(unique(lower(flights)))~=numel(flights)

@@ -64,7 +64,7 @@ classdef SubmissionModel < handle
         function setTeam(obj,field,value)
             arguments
                 obj
-                field (1,1) string {mustBeMember(field,["Name","University","Country","Number"])}
+                field (1,1) string {mustBeMember(field,["Name","University","Number"])}
                 value (1,1) string
             end
             info = obj.Info;

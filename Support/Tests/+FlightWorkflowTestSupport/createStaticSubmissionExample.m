@@ -85,7 +85,7 @@ flightFile = submissionRelativePath(saveFlightForSubmission(runID,Confirm="save"
 clear restoreRun
 info = newSubmissionInfo;
 info.Team = struct('Name',className+" Example - SYNTHETIC", ...
-    'University',"Example University",'Country',"India",'Number',"0307");
+    'University',"Example University",'Number',"0307");
 info.Competition = struct('Name',"SAE AERO DESIGN",'Year',2027,'Class',className,'Event',"East");
 info.Configuration = struct('File',configuration.SavedFile,'ID',configuration.ConfigurationID);
 info.AircraftSetup = aircraftSetupReference(configuration);
