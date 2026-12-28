@@ -1,0 +1,9 @@
+{
+  "SchemaVersion": 1,
+  "Provider": "SharePointFolder",
+  "RuntimeVersion": "2026b-20261211-render-presets-v1",
+  "SharingUrl": "https://mathworks-my.sharepoint.com/:f:/r/personal/klakhara_mathworks_com/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fklakhara%5Fmathworks%5Fcom%2FDocuments%2FAerospace%20Compeitions%2FAero%20Design%2F2027%2FChallenege%2FPublic%20content%2FUEVisualization&share=cgqL7KQYbsmaTr8uvJ4xHDx3EgUDssBfIGQdzumMRsTTWUwNBw",
+  "RequestTimeoutSeconds": 60,
+  "ReadBufferBytes": 1048576,
+  "MaximumRedirects": 8
+}

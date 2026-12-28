@@ -1,98 +1,137 @@
 # Virtual Environment for SAE Aero Design
 
+[![View on File Exchange](https://www.mathworks.com/matlabcentral/images/matlab-file-exchange.svg)](https://www.mathworks.com/matlabcentral/fileexchange/184242-virtual-environment-for-sae-aero-design)
+[![Open in MATLAB Online](https://www.mathworks.com/images/responsive/global/open-in-matlab-online.svg)](https://matlab.mathworks.com/open/fileexchange/v1?id=184242)
+
 ## Overview
 
-This MATLAB and Simulink project provides a pilot-in-the-loop, six-degree-of-freedom aircraft simulation for SAE Aero Design teams. It combines aircraft geometry, mass and inertia, aerodynamic coefficients, propulsion data, environment physics, visualization, and simulation logging.
+A MATLAB and Simulink environment for SAE Aero Design teams to model their aircraft, fly with an RC controller or joystick, analyze flight performance, and prepare challenge submissions.
 
-Teams can fly against eight predefined operating environments or define a complete custom environment for a local airfield, expected competition weather, or a targeted wind, turbulence, and gust case.
+The six-degree-of-freedom model combines aircraft geometry, mass, aerodynamics, propulsion, and environmental conditions. Teams can choose from eight environment presets or define custom conditions.
 
-| Simulink model | Visualization |
-| :------------: | :-----------: |
-| <img src="./images/SimulinkModel.png" width="450" height="300"/> | <img src="./images/3D_Animation.png" width="235" height="400"/> |
+<img src="Images/SimulinkModel.png" alt="SAE Aero Design Simulink model" width="850"/>
+
+
+
+**Acknowledgements**: MathWorks would like to thank Team Assailing Falcons,
+Vellore Institute of Technology, Vellore, India for providing the aircraft 
+data for this repository.
 
 ## Key Features
 
-- Excel-template and DIGITAL DATCOM aerodynamic-data workflows
-- Calibrated RC controller, joystick, and flying-stick input
-- A masked Environment Variant Subsystem with custom and preset sources
-- Eight versioned presets stored in `Core/environment/environmentData.sldd`
-- Custom location, atmosphere, wind shear, Dryden turbulence, and discrete gust parameters
-- Temperature-adjusted atmospheric density using the selected ISA temperature deviation
-- Simulink 3D Animation and Unreal Engine visualization options
-- Automatic flight-parameter scopes and simulation logging
-- Aircraft-design validation for supported SAE Aero Design Regular Class rules
+- Aircraft-data setup using an Excel template or DIGITAL DATCOM.
+- Design validation for Regular, Advanced, and Micro classes.
+- Calibrated pilot inputs and configurable atmosphere, wind, turbulence, and gusts.
+- 3D Animation or Unreal Engine visualization with a flight HUD and navigation map.
+- Flight-parameter scopes, post-flight reports and plots, and Flight Log Analyzer integration.
+- Guided submission preparation with selected flight recordings and an engineering report.
+
+## What's New in V3.0
+
+- MATLAB R2026b workflow with startup dependency checks.
+- App-based pilot input device calibration using the [Simulation 3D Joystick Calibrator](https://www.mathworks.com/matlabcentral/fileexchange/185031-simulation-3d-joystick-calibrator).
+- Custom environment definitions for site location, atmospheric conditions, wind, turbulence, and gusts.
+- Packaged Unreal Engine viewer with a student RC aircraft, live flight HUD, and navigation map.
+- Class-specific design validation, post-flight scoring and reports, and Flight Log Analyzer integration.
+- Guided submission workflow with automated packaging, explicit mission-file selection, and file-integrity checks.
+
+## Participating in MathWorks SAE Aero Design Simulation Challenge 2027
+
+The MathWorks SAE Aero Design Simulation Challenge 2027 is a virtual flight simulation challenge for teams participating in SAE Aero Design 2027.
+
+This repository provides the MATLAB® and Simulink® template model that teams must use to participate in the challenge. To learn about the challenge rules, scoring criteria, and how to get started with the simulation model, watch the recorded launch webinar below.
+
+[<img src="Images/Challenge Webinar.jpg" alt="Watch the Launch Webinar for MathWorks SAE Aero Design Simulation Challenge" width="850"/>](https://www.mathworks.com/videos/mathworks-sae-aero-design-simulation-challenge-1794830644069.html)
+
+Click the preview to watch the recorded launch webinar.
 
 ## Getting Started
 
-1. Open MATLAB R2025b or later.
-2. Navigate to the repository root.
-3. Open `RC_Demo.prj`.
-4. Use the project shortcuts in order.
+On Windows, opening the project downloads and verifies the matching Unreal
+runtime from the shared folder when it is missing. Retry a failed download with
+`checkFlightHudRuntime(Mode="install")`. For offline setup, extract
+`Virtual_Environment_Unreal_Windows_2026b-20261211-render-presets-v1_Layout3.zip`
+into the project root. Keep `Support/Visualization/UEVisualization/AutoVrtlEnv.exe`,
+`AutoVrtlEnv`, and `Engine` together. The runtime is distributed separately from
+Git history. 3D Animation and Off remain available without it.
 
-### 1. Configure Aircraft Data
+1. Open `Virtual_Environment.prj` in MATLAB R2026b before running any workflow.
+2. Use **1a. Data Setup: Excel template based import** or **1b. Data Setup: DATCOM import**. Enter your aircraft's data, save the file, and select **Run All**.
+3. Open **2. Validate Aircraft Design**, select your class, enter its payload/loading data, save, and select **Run All**.
+4. Open **3. Launch simulation model**. Configure and calibrate **Pilot Input**, select an **Environment**, and choose visualization options and flight-parameter plots.
+5. Run the simulation, review the flight report, and explicitly save the recordings you want to retain.
 
-Open one of these project shortcuts:
+For 2027 submissions, an unsaved model edit at flight start is recorded for offline review.
+The app checks each recording's mission environment and validated aircraft setup.
+You can change the environment preset and save the model between the two flights.
 
-- **(1a) Excel template-based setup** for manually prepared or experimentally derived aircraft data.
-- **(1b) DIGITAL DATCOM import** for DIGITAL DATCOM aerodynamic coefficients and Excel propulsion data.
+The main model is `Simulation/FlightSimualtion.slx`. Use your own aircraft-kit data; the files in `Example` illustrate data formats and calibration.
 
-Keep units, reference axes, and sign conventions consistent across all inputs.
+Use **Flight Analysis Report (optional)** to review saved runs, generate plots, or export data for UAV Toolbox's Flight Log Analyzer.
 
-### 2. Calibrate the Pilot Input Device
+Follow [Overview.mlx](Overview.mlx) for the guided project workflow.
 
-1. Connect the pilot input device.
-2. Open **(2a) Calibrate Pilot Input Device**.
-3. Map the channels, verify actuator directions and limits, export the calibration configuration, and save the model.
-4. Open **(2b) Test Calibrated Output**, load the configuration, and confirm every actuator response.
+### Visualization performance
 
-### 3. Launch the Simulation
+Open **Visualizations**, select **Unreal Engine**, and choose a **Render quality**
+before starting the next flight:
 
-Open **(3) Launch Simulation Environment**, then configure:
+| Preset | 3D render scale | Rendering target |
+| --- | --- | --- |
+| Lightweight | 75% | 30 FPS |
+| Balanced | 100% | 50 FPS |
+| High | 100% | 50 FPS |
 
-- **Calibrated Pilot Input:** load the tested controller calibration.
-- **Environment:** select `Custom environment` or one of the eight predefined environments.
-- **Visualization:** choose the visualizer and enable **Plot Flight Parameters** when the Position and Attitude and Velocities, Rates and Controls scopes are required.
+Resize or maximize the Unreal window to set its display resolution. You can
+independently select 3D render scale (50%, 75%, or 100%) and rendering rate
+(15, 20, 25, 30, or 50 FPS, or **Every update**). Choose **Preset** in those
+controls to follow the selected quality preset.
+Start with Lightweight on an integrated GPU. Lowering 3D render scale preserves
+full-resolution HUD text and the navigation map. These are rendering targets,
+not guaranteed frame rates; performance depends on the laptop. A larger window
+uses more GPU resources, so lower the 3D render scale if needed.
 
-The scopes open automatically when **Plot Flight Parameters** is enabled and close when it is disabled.
+Physics, controller and scene updates stay at 50 Hz. The matching rendering
+runtime skips drawing between frames without slowing those updates. Settings
+apply on the next run and are kept within the project. Flight-parameter plots
+can also be switched off without disabling recorded flight data.
 
-## Environment Selection
+## Build with Agentic AI
 
-`Custom environment` is the first Environment-mask option. Selecting it reveals all custom fields; selecting a preset hides those fields and reads the released values from `environmentData.sldd`. Switching modes does not overwrite custom entries.
+See how you can extend this template using [MATLAB & Simulink Agentic Workflows](https://www.mathworks.com/products/agentic-ai.html). In a separate model copy, an AI agent replaces the throttle-to-thrust lookup table with a Simscape battery, ESC, motor, and propeller network, checks the model, and replays a mission in Unreal Engine.
 
-Custom mode provides:
+- **Model Context Protocol (MCP):** connects the AI agent to these tools in the MATLAB session, with the engineer defining scope and reviewing changes.
+- [**MATLAB Agentic Toolkit (MATK):**](https://www.mathworks.com/products/matlab-agentic-toolkit.html?s_tid=agentic_hub_ml_toolkit) runs MATLAB code and checks supporting calculations.
+- [**Simulink Agentic Toolkit (SATK):**](https://www.mathworks.com/products/simulink-agentic-toolkit.html?s_tid=agentic_hub_sl_toolkit) inspects, edits, and checks model structure using tools such as `model_read`, `model_edit`, and `model_check`.
 
-| Group | Parameters |
-| --- | --- |
-| General | Environment name, description, score multiplier, competition-site flag |
-| Location | Location name, city, country or region, latitude, longitude, MSL elevation |
-| Atmosphere | Reference elevation, ISA temperature deviation, temperature, pressure, density |
-| Wind shear | Speed at 6 m, meteorological direction, power-law exponent |
-| Turbulence | Enable state, speed, direction, intensity, scale length, repeatable noise seeds |
-| Gust | U/V/W enables, amplitudes, lengths, start time, start altitude AGL |
+[<img src="Images/AgenticAIDemo.jpg" alt="Watch the agentic AI demo: replace lookup-table propulsion with Simscape and verify aircraft flight" width="850"/>](Images/AgenticAIDemo.gif)
 
-Wind directions use the meteorological convention: degrees clockwise from north and indicating the direction the wind comes from. The body-axis gust amplitudes model headwind or tailwind (`U`), crosswind (`V`), and vertical gust (`W`) effects.
-
-Both environment choices feed the same gravity, atmosphere, temperature-adjusted density, wind shear, turbulence, and gust physics.
-
-## Run and Review
-
-Run the model from Simulink and fly with the calibrated input device. Results are written to the `out` variable in the MATLAB workspace and are available in Simulation Data Inspector for comparison and analysis.
+Click the thumbnail to watch the three-minute demo (no sound).
 
 ## Requirements
 
-- MATLAB R2025b or later
-- Simulink
-- Aerospace Blockset
-- Aerospace Toolbox
-- UAV Toolbox
-- Simulink 3D Animation
+- MATLAB R2026b and Simulink
+- Aerospace Blockset and Aerospace Toolbox
+- UAV Toolbox and Simulink 3D Animation
+- [Simulation 3D Joystick Calibrator](https://www.mathworks.com/matlabcentral/fileexchange/185031-simulation-3d-joystick-calibrator)
+- MATLAB Support for OpenJDK, or a usable MATLAB Java runtime
+- A compatible RC controller or joystick for manual flight
 
-## License
+Project startup installs Simulation 3D Joystick Calibrator **v1.1.1** and, on
+Windows, missing MATLAB Support for OpenJDK automatically. Accept the Windows
+permission prompt if shown. The calibrator stays pinned to v1.1.1 when newer
+versions appear. A different installed version is backed up before switching;
+editable packages or libraries in use require attention. Existing Java is reused. Missing
+licensed products or unsuccessful setup open MATLAB Add-Ons for completion.
+Retry with `checkProjectDependencies(Mode="install")`; batch startup checks only.
 
-See [`license.txt`](./license.txt).
+The Command Window shows each dependency's version and whether it is ready,
+newly installed, or needs action. If setup fails, follow the displayed action
+and retry command. For full diagnostics without retrying installation, use
+`checkProjectDependencies(Mode="details")` or `checkFlightHudRuntime(Mode="details")`.
 
-## Support
+## License and Support
 
-Send questions, bug reports, and feature requests to [roboticsarena@mathworks.com](mailto:roboticsarena@mathworks.com).
+See [license.txt](license.txt). Send questions and bug reports to [roboticsarena@mathworks.com](mailto:roboticsarena@mathworks.com).
 
 Copyright 2026 The MathWorks, Inc.
