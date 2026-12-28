@@ -26,7 +26,7 @@ data for this repository.
 - Flight-parameter scopes, post-flight reports and plots, and Flight Log Analyzer integration.
 - Guided submission preparation with selected flight recordings and an engineering report.
 
-## What's New in V 3.0.0
+## What's New in Version 3.0.0
 
 - MATLAB R2026b workflow with startup dependency checks.
 - App-based pilot input device calibration using the [Simulation 3D Joystick Calibrator](https://www.mathworks.com/matlabcentral/fileexchange/185031-simulation-3d-joystick-calibrator).
