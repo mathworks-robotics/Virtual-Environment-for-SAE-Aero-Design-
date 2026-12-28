@@ -100,9 +100,9 @@ can also be switched off without disabling recorded flight data.
 
 See how you can extend this template using [MATLAB & Simulink Agentic Workflows](https://www.mathworks.com/products/agentic-ai.html). In a separate model copy, an AI agent replaces the throttle-to-thrust lookup table with a Simscape battery, ESC, motor, and propeller network, checks the model, and replays a mission in Unreal Engine.
 
+- **Model Context Protocol (MCP):** connects the AI agent to these tools in the MATLAB session, with the engineer defining scope and reviewing changes.
 - [**MATLAB Agentic Toolkit (MATK):**](https://www.mathworks.com/products/matlab-agentic-toolkit.html?s_tid=agentic_hub_ml_toolkit) runs MATLAB code and checks supporting calculations.
 - [**Simulink Agentic Toolkit (SATK):**](https://www.mathworks.com/products/simulink-agentic-toolkit.html?s_tid=agentic_hub_sl_toolkit) inspects, edits, and checks model structure using tools such as `model_read`, `model_edit`, and `model_check`.
-- **Model Context Protocol (MCP):** connects the AI agent to these tools in the MATLAB session, with the engineer defining scope and reviewing changes.
 
 [<img src="Images/AgenticAIDemo.jpg" alt="Watch the agentic AI demo: replace lookup-table propulsion with Simscape and verify aircraft flight" width="850"/>](Images/AgenticAIDemo.gif)
 
